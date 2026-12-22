@@ -18,8 +18,6 @@ import java.util.concurrent.Executors;
 
 public class App extends Application implements Application.ActivityLifecycleCallbacks {
     static final ExecutorService POOL = Executors.newFixedThreadPool(3);
-    /** Text recognition runs one page at a time, so memory stays low. */
-    static final ExecutorService READER = Executors.newSingleThreadExecutor();
     /** Turns page pictures into JPEG files while the next page is being drawn. */
     static final ExecutorService ENCODER = Executors.newFixedThreadPool(2);
     static final Handler UI = new Handler(Looper.getMainLooper());

@@ -58,6 +58,13 @@ final class Doc {
         return true;
     }
 
+    /** The first pages are read, so the facts of the letter are known. */
+    boolean leadRead() {
+        List<String> ps = copy();
+        for (String p : ps.subList(0, Math.min(Reader.LEAD, ps.size()))) if (!isRead(p)) return false;
+        return true;
+    }
+
     synchronized List<String> copy() { return new ArrayList<>(pages); }
 
     /** The rows of one page; an empty list when the page has not been read yet. */
@@ -114,7 +121,7 @@ final class Doc {
     List<Row> letterRows() {
         List<Row> rows = new ArrayList<>();
         List<String> ps = copy();
-        for (int i = 0; i < Math.min(4, ps.size()); i++) rows.addAll(rows(ps.get(i), i));
+        for (int i = 0; i < Math.min(Reader.LEAD, ps.size()); i++) rows.addAll(rows(ps.get(i), i));
         return rows;
     }
 

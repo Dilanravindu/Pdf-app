@@ -316,7 +316,7 @@ public class PhoneTest {
         d.auto = true;
         Store.copyPages(doc(), doc().copy(), d);
         Store.save(c, d);
-        Reader.ensure(d, ok -> {});
+        Reader.lead(d, ok -> {});
         waitFor("name", () -> !d.auto);
         assertEquals("Muster Energie GmbH, Mahnung", d.name);
         ins.runOnMainSync(() -> {});

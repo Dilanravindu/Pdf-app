@@ -55,13 +55,13 @@ public class LetterActivity extends Base {
         s.addView(body);
         c.addView(s, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(c, Ui.full());
-        if (doc.allRead() && doc.brief != null) load();
+        if (doc.leadRead() && doc.brief != null) load();
         else {
             LinearLayout w = Ui.row(this);
             w.addView(new android.widget.ProgressBar(this), Ui.lp(dp(34), dp(34), 0, 0, dp(14), 0));
             w.addView(Ui.text(this, getString(R.string.reading), 16, 600, Ui.INK));
             body.addView(w, Ui.wide(this, 30));
-            Reader.ensure(doc, ok -> { if (alive()) { if (!ok) say(R.string.err_any); title(doc.name); load(); } });
+            Reader.lead(doc, ok -> { if (alive()) { if (!ok) say(R.string.err_any); title(doc.name); load(); } });
         }
     }
 
@@ -264,6 +264,11 @@ public class LetterActivity extends Base {
         if (translating) return;
         translating = true;
         Ui.label(button, getString(R.string.translating));
+        if (!doc.allRead()) { Reader.all(doc, true, ok -> { if (alive()) translateNow(); }); return; }
+        translateNow();
+    }
+
+    private void translateNow() {
         String to = Translate.target(this);
         work(() -> Translate.letter(doc, to), s -> {
             translating = false;

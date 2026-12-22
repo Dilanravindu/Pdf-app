@@ -123,7 +123,8 @@ public class DocActivity extends Base {
         adapter.notifyDataSetChanged();
         boolean done = doc.allRead();
         info.setText(done ? line() : pages(this, pages.size()) + ", " + getString(R.string.reading));
-        if (!done || doc.brief == null) Reader.ensure(doc, ok -> { if (alive()) { info.setText(line()); title(doc.name); } });
+        if (doc.brief == null) Reader.lead(doc, ok -> { if (alive()) { title(doc.name); info.setText(line() + (doc.allRead() ? "" : ", " + getString(R.string.reading))); } });
+        if (!done) Reader.all(doc, false, ok -> { if (alive()) info.setText(line()); });
     }
 
     private String line() {
@@ -170,7 +171,7 @@ public class DocActivity extends Base {
     private void read(Runnable then) {
         if (doc.allRead()) { then.run(); return; }
         busy(R.string.reading);
-        Reader.ensure(doc, ok -> { if (alive()) { idle(); then.run(); } });
+        Reader.all(doc, true, ok -> { if (alive()) { idle(); then.run(); } });
     }
 
     private void text() {

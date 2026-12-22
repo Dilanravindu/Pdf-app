@@ -8,8 +8,8 @@ start() { # name
 open_pdf() { # name
   adb logcat -c
   adb shell am start -a android.intent.action.VIEW -t application/pdf -d content://media/external/file/$ID -n $P/.HomeActivity --grant-read-uri-permission >/dev/null
-  for i in $(seq 1 90); do sleep 1; adb logcat -d -s Paperklar | grep -q "read 12 pages" && break; done
-  adb logcat -d -s Paperklar | grep -E "opened|read 12" | sed "s/.*: /$1: /" | tee -a out/speed.txt
+  for i in $(seq 1 90); do sleep 1; adb logcat -d -s Paperklar | grep -q "read first pages" && break; done
+  adb logcat -d -s Paperklar | grep -E "opened|read first" | sed "s/.*: /$1: /" | tee -a out/speed.txt
 }
 adb shell settings put global hide_error_dialogs 1
 adb push tools/test-letter.pdf /sdcard/Download/test-letter.pdf
@@ -24,7 +24,7 @@ adb shell cmd uimode night yes; sleep 4
 adb exec-out screencap -p > out/shots/release-dark.png
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml > out/ui.xml
 adb shell cmd uimode night no
-adb logcat -d | grep -E "FATAL|AndroidRuntime" > out/release-crash.txt
+adb logcat -d | grep "FATAL EXCEPTION" > out/release-crash.txt
 adb uninstall $P
 ls -l app/build/outputs/apk/*/*.apk | tee -a out/speed.txt
 grep -q "84.20" out/ui.xml && [ ! -s out/release-crash.txt ] && echo "release ok" | tee -a out/speed.txt

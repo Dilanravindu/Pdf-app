@@ -58,7 +58,7 @@ public class HideActivity extends Base {
         c.addView(p, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(c, Ui.full());
         busy(R.string.reading);
-        Reader.ensure(doc, ok -> { if (alive()) work(() -> {
+        Reader.all(doc, true, ok -> { if (alive()) work(() -> {
             List<List<HideView.Box>> all = new ArrayList<>();
             for (int i = 0; i < pages.size(); i++) {
                 List<HideView.Box> l = new ArrayList<>();

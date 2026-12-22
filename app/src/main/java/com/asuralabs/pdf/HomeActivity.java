@@ -189,7 +189,7 @@ public class HomeActivity extends Base {
         for (int i = 0; i < Math.min(60, docs.size()); i++) {
             Doc d = docs.get(i);
             list.addView(item(d, v -> open(DocActivity.class, d)));
-            if (d.brief == null) Reader.ensure(d, ok -> { if (alive() && ok && d.brief != null && search.getText().length() == 0) again(); });
+            if (d.brief == null) Reader.lead(d, ok -> { if (alive() && ok && d.brief != null && search.getText().length() == 0) again(); });
         }
         soon.removeAllViews();
         List<Reminders.Item> l = Reminders.all(this);
@@ -305,7 +305,7 @@ public class HomeActivity extends Base {
     private void load(List<Uri> uris, int kind) {
         busy(R.string.opening);
         boolean card = next == IDCARD;
-        App.READER.execute(Reader::warm);
+        Reader.prepare();
         work(() -> {
             String stamp = Dates.stamp(), name = getString(card ? R.string.doc_id : kind == Scan.PHOTOS ? R.string.doc_photo : R.string.doc_scan, stamp);
             boolean auto = !card;
