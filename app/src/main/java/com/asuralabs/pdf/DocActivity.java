@@ -122,7 +122,7 @@ public class DocActivity extends Base {
         pages = doc.copy();
         adapter.notifyDataSetChanged();
         boolean done = doc.allRead();
-        info.setText(done ? line() : pages(this, pages.size()) + ", " + getString(R.string.reading));
+        info.setText(done ? line() : line() + ", " + getString(R.string.reading));
         if (doc.brief == null) Reader.lead(doc, ok -> { if (alive()) { title(doc.name); info.setText(line() + (doc.allRead() ? "" : ", " + getString(R.string.reading))); } });
         if (!done) Reader.all(doc, false, ok -> { if (alive()) info.setText(line()); });
     }

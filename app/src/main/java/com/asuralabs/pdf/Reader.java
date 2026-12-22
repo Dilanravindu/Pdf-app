@@ -26,7 +26,7 @@ final class Reader {
     private Reader() {}
 
     /** The pages that hold the facts of a letter. */
-    static final int LEAD = 4;
+    static final int LEAD = 2;
     private static final AtomicLong COUNT = new AtomicLong();
 
     /** One step of work. Lower rank goes first, so a page someone waits for is read before the rest of a long PDF. */
@@ -104,24 +104,31 @@ final class Reader {
     }
 
     static void page(Doc d, String p) throws Exception {
-        if (engine == null) engine = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        long t = SystemClock.elapsedRealtime();
         Bitmap b = Img.load(d.image(p), Store.MAX_SIDE);
         try {
-            float w = b.getWidth(), h = b.getHeight();
-            Text t = Tasks.await(engine.process(InputImage.fromBitmap(b, 0)));
-            List<List<Row.Word>> lines = new ArrayList<>();
-            for (Text.TextBlock k : t.getTextBlocks()) for (Text.Line l : k.getLines()) {
-                List<Row.Word> ws = new ArrayList<>();
-                for (Text.Element e : l.getElements()) {
-                    android.graphics.Rect r = e.getBoundingBox();
-                    if (r == null || e.getText().trim().isEmpty()) continue;
-                    ws.add(new Row.Word(e.getText().trim(), r.left / w, r.top / h, r.right / w, r.bottom / h));
-                }
-                lines.add(ws);
-            }
-            d.saveRows(p, Row.group(0, lines));
+            List<Row> rows = recognise(b);
+            d.saveRows(p, rows);
+            android.util.Log.i("Paperklar", "page with " + rows.size() + " rows in " + (SystemClock.elapsedRealtime() - t) + " ms");
         } finally {
             b.recycle();
         }
+    }
+
+    static List<Row> recognise(Bitmap b) throws Exception {
+        if (engine == null) engine = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        float w = b.getWidth(), h = b.getHeight();
+        Text t = Tasks.await(engine.process(InputImage.fromBitmap(b, 0)));
+        List<List<Row.Word>> lines = new ArrayList<>();
+        for (Text.TextBlock k : t.getTextBlocks()) for (Text.Line l : k.getLines()) {
+            List<Row.Word> ws = new ArrayList<>();
+            for (Text.Element e : l.getElements()) {
+                android.graphics.Rect r = e.getBoundingBox();
+                if (r == null || e.getText().trim().isEmpty()) continue;
+                ws.add(new Row.Word(e.getText().trim(), r.left / w, r.top / h, r.right / w, r.bottom / h));
+            }
+            lines.add(ws);
+        }
+        return Row.group(0, lines);
     }
 }

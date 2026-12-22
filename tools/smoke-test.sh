@@ -9,7 +9,7 @@ open_pdf() { # name
   adb logcat -c
   adb shell am start -a android.intent.action.VIEW -t application/pdf -d content://media/external/file/$ID -n $P/.HomeActivity --grant-read-uri-permission >/dev/null
   for i in $(seq 1 90); do sleep 1; adb logcat -d -s Paperklar | grep -q "read first pages" && break; done
-  adb logcat -d -s Paperklar | grep -E "opened|read first" | sed "s/.*: /$1: /" | tee -a out/speed.txt
+  adb logcat -d -s Paperklar | grep -E "opened|read first|page with" | sed "s/.*: /$1: /" | tee -a out/speed.txt
 }
 adb shell settings put global hide_error_dialogs 1
 adb push tools/test-letter.pdf /sdcard/Download/test-letter.pdf

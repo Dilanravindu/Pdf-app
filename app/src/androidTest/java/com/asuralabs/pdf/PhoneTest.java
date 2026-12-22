@@ -187,6 +187,17 @@ public class PhoneTest {
         end(a);
     }
 
+    /** Not a check, only numbers: how long reading takes and what is still read right at smaller sizes. */
+    @Test public void b_z_readingSpeed() throws Exception {
+        File f = doc().image(doc().pages.get(0));
+        for (int side : new int[]{2300, 2300, 1900, 1600, 1300}) {
+            Bitmap b = Img.load(f, side);
+            long t = SystemClock.elapsedRealtime();
+            Letter l = com.asuralabs.pdf.core.LetterParser.parse(Reader.recognise(b), LocalDate.now());
+            android.util.Log.i("Paperklar", "size " + side + ": " + (SystemClock.elapsedRealtime() - t) + " ms, " + l.amount + " " + l.deadline + " " + l.iban + " " + l.sender);
+        }
+    }
+
     @Test public void c_translate() throws Exception {
         String s;
         try {
