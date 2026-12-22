@@ -27,6 +27,15 @@ jobs:
         run: |
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest Paperklar.apk --title "Paperklar (build ${{ github.run_number }})" --notes "Phone එකෙන් Paperklar.apk download කරලා install කරන්න." --target "${{ github.sha }}"
+      - name: Check the Google Play signing with a throwaway key
+        env: { KEYSTORE_PASSWORD: throwaway, PLAY_VERSION: '1000' }
+        run: |
+          export KEYSTORE_FILE="$RUNNER_TEMP/throwaway.jks"
+          keytool -genkeypair -keystore "$KEYSTORE_FILE" -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" -alias paperklar -keyalg RSA -keysize 4096 -validity 2 -dname "CN=Test"
+          gradle --console=plain bundleRelease
+          jarsigner -verify -verbose -certs app/build/outputs/bundle/release/app-release.aab > sign.txt
+          grep -m1 'CN=Test' sign.txt && grep 'jar verified' sign.txt
+          rm -f "$KEYSTORE_FILE" sign.txt
 
   phone:
     name: Try it on an emulator
