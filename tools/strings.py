@@ -52,6 +52,7 @@ more|More|තව
 m_rename|Rename|නම වෙනස් කරන්න
 m_pages|Arrange pages|පිටු හදන්න
 m_add|Add pages|පිටු එකතු කරන්න
+m_photo|Add photos|Photos එකතු කරන්න
 m_text|Copy text|අකුරු copy කරන්න
 m_hide|Hide private info|පෞද්ගලික විස්තර හංගන්න
 m_save|Save to phone|Phone එකට save කරන්න

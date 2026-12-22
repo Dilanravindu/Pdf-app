@@ -133,7 +133,7 @@ public class DocActivity extends Base {
 
     private void menu(View v) {
         PopupMenu p = new PopupMenu(this, v, Gravity.END);
-        int[] items = {R.string.m_text, R.string.m_hide, R.string.m_pages, R.string.m_add, R.string.t_photo, R.string.m_rename, R.string.m_print, R.string.delete};
+        int[] items = {R.string.m_text, R.string.m_hide, R.string.m_pages, R.string.m_add, R.string.m_photo, R.string.m_rename, R.string.m_print, R.string.delete};
         for (int i : items) p.getMenu().add(0, i, 0, i);
         p.setOnMenuItemClickListener(m -> {
             int i = m.getItemId();
@@ -141,7 +141,7 @@ public class DocActivity extends Base {
             else if (i == R.string.m_hide) open(HideActivity.class, doc);
             else if (i == R.string.m_pages) open(PagesActivity.class, doc);
             else if (i == R.string.m_add) Scan.start(this, 0);
-            else if (i == R.string.t_photo) Scan.photos(this);
+            else if (i == R.string.m_photo) Scan.photos(this);
             else if (i == R.string.m_rename) rename();
             else if (i == R.string.m_print) print();
             else ask(R.string.delete_q, R.string.delete_note, R.string.delete, () -> { Store.delete(this, doc); finish(); });
