@@ -81,6 +81,9 @@ public class SettingsActivity extends Base {
 
         in.addView(Ui.text(this, getString(R.string.s_privacy), 16, 700, Ui.INK), Ui.wide(this, 24));
         in.addView(Ui.text(this, getString(R.string.s_privacy_d), 14, 400, Ui.GRAY), Ui.wide(this, 4));
+        in.addView(row(getString(R.string.s_terms), "", v -> Legal.terms(this)), Ui.wide(this, 18));
+        in.addView(row(getString(R.string.s_policy), "", v -> Legal.web(this, Legal.SITE + "privacy.html")), Ui.wide(this, 10));
+        in.addView(row(getString(R.string.s_sources), getString(R.string.s_sources_d), v -> Legal.sources(this)), Ui.wide(this, 10));
         in.addView(Ui.text(this, getString(R.string.app_name) + " " + version(), 13, 400, Ui.GRAY), Ui.wide(this, 18));
         ScrollView s = new ScrollView(this);
         s.addView(in);

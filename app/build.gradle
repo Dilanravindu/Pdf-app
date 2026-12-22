@@ -8,8 +8,8 @@ android {
         minSdk 28
         targetSdk 36
         def run = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
-        versionCode Integer.parseInt(run)
-        versionName '0.1.' + run
+        versionCode Integer.parseInt(System.getenv('PLAY_VERSION') ?: run)
+        versionName '1.0.' + run
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         ndk { abiFilters(*(project.hasProperty('emulator') ? ['x86_64'] : ['arm64-v8a', 'armeabi-v7a'])) }
     }
@@ -31,6 +31,20 @@ android {
             signingConfig signingConfigs.debug
         }
     }
+    if (System.getenv('KEYSTORE_FILE')) {
+        // Google Play: the key comes from GitHub Secrets and is never in the repository.
+        signingConfigs {
+            play {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'paperklar'
+                keyPassword System.getenv('KEY_PASSWORD') ?: System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.play
+    }
+    // The language is chosen in the app, so both have to be on every phone.
+    bundle { language { enableSplit = false } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

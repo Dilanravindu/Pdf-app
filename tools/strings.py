@@ -133,10 +133,13 @@ remind_past|That day is already over|ඒ දවස ඉවරයි
 notif_needed|Allow notifications so the reminder can reach you|මතක් කරන්න නම් notifications වලට ඉඩ දෙන්න
 notif_title|%1$s: last day %2$s|%1$s: අන්තිම දවස %2$s
 notif_channel|Deadlines|අන්තිම දවස්
-translate_b|Whole letter in %1$s|මුළු ලිපියම: %1$s
+translate_b|Translate with Google: %1$s|Translate with Google: %1$s
+translated_h|The whole letter in %1$s|මුළු ලිපියම: %1$s
 translating|Translating… The first time needs the internet (about 30 MB).|පරිවර්තනය කරනවා… පළවෙනි පාරට internet ඕන (30 MB විතර).
 translate_fail|Could not translate. Check the internet and try again.|පරිවර්තනය කරන්න බැරි වුණා. Internet එක බලලා ආපහු උත්සාහ කරන්න.
-translate_by|Translated by Google Translate, on this phone|Google Translate වලින්, මේ phone එකේම පරිවර්තනය කළා
+translate_by|Automatic translation by Google Translate. It can contain mistakes. More|Google Translate වලින් කරපු auto පරිවර්තනයක්. වැරදි තියෙන්න පුළුවන්. විස්තර
+translate_title|About the translation|පරිවර්තනය ගැන
+translate_note|This text was translated automatically by Google Translate, on this phone. It is not checked by a person.|මේ අකුරු Google Translate වලින් auto පරිවර්තනය කළේ, මේ phone එකේම. මනුස්සයෙක් මේක බලලා නෑ.
 pay_qr|QR code to pay|ගෙවන්න QR එකක්
 reply_b|Write a reply|උත්තරයක් ලියන්න
 check_letter|The app can misread. Check the letter before you pay or reply.|App එකට වැරදෙන්න පුළුවන්. ගෙවන්න හෝ උත්තර දෙන්න කලින් ලිපිය බලන්න.
@@ -186,6 +189,14 @@ s_restored|%1$d documents brought back|ලියවිලි %1$d ක් ආප�
 s_restore_bad|This is not a backup of this app|මේක මේ app එකේ backup එකක් නෙවෙයි
 s_privacy|Privacy|පෞද්ගලිකත්වය
 s_privacy_d|Your documents are read and translated on this phone. The app does not upload them. The internet is used to download the translation language, and Google\'s tools send Google technical usage data, not your documents.|ඔයාගේ ලියවිලි කියවන්නෙයි පරිවර්තනය කරන්නෙයි මේ phone එකේමයි. App එක ඒවා කොහේටවත් යවන්නේ නෑ. Internet ඕන වෙන්නේ පරිවර්තන භාෂාව download කරන්න. Google tools වලින් Google එකට යන්නේ තාක්ෂණික පාවිච්චි data, ඔයාගේ ලියවිලි නෙවෙයි.
+s_terms|Terms and responsibility|කොන්දේසි සහ වගකීම්
+s_policy|Privacy policy|Privacy policy
+s_sources|Official websites|රජයේ නිල websites
+s_sources_d|Paperklar is not a government app and does not belong to any authority. For official information use these websites.|Paperklar රජයේ app එකක් නෙවෙයි, කිසිම රජයේ ආයතනයකට අයිතිත් නෑ. නිල තොරතුරු වලට මේ websites බලන්න.
+open_web|Read on the web|Web එකේ කියවන්න
+w_accept|With Start you accept the terms. Read them|"පටන් ගන්න" එබුවම කොන්දේසි වලට එකඟ වෙනවා. කියවන්න
+accept|I agree|එකඟයි
+terms_text|Paperklar is a free reading aid. Please keep in mind:\n\n1. The app can misread. The kind of letter, the amount, the date, the IBAN and the translation can be wrong or missing. Always check the original letter before you pay, reply or let a date pass.\n\n2. This is not legal, tax or financial advice. For important letters ask an advice centre, a lawyer or the sender.\n\n3. Reminders can come late or not at all, for example when the phone is off or saves battery.\n\n4. A signature made in the app is a picture. It does not replace a signature on paper where the law asks for one.\n\n5. Hidden details: look at every page yourself before you send it.\n\n6. You use the app at your own risk. As far as the law allows, the developer is not liable for damage from using the app or trusting its results, such as missed dates, wrong payments, fees or lost files.\n\nThis does not limit liability for intent or gross negligence, for harm to life, body or health, or where the law does not allow a limit.\n\nPaperklar is not a government app and does not belong to any authority.|Paperklar කියන්නේ ලිපි කියවන්න උදව් වෙන free app එකක්. මේවා මතක තියාගන්න:\n\n1. App එකට වැරදෙන්න පුළුවන්. ලිපි වර්ගය, ගාණ, දවස, IBAN එක, පරිවර්තනය වැරදි වෙන්න හෝ නැති වෙන්න පුළුවන්. ගෙවන්න, උත්තර දෙන්න, දවසක් අතාරින්න කලින් හැම වෙලාවෙම මුල් ලිපිය බලන්න.\n\n2. මේක නීති, tax හෝ මුදල් උපදෙසක් නෙවෙයි. වැදගත් ලිපි ගැන උපදෙස් මධ්‍යස්ථානයකින්, lawyer කෙනෙක්ගෙන් හෝ ලිපිය එව්ව තැනින් අහන්න.\n\n3. මතක් කිරීම් පරක්කු වෙන්න හෝ නොඑන්න පුළුවන්. උදාහරණයක් විදිහට phone එක off නම්, battery save කරනවා නම්.\n\n4. App එකෙන් දාන අත්සන පින්තූරයක් විතරයි. නීතියෙන් කොළේ අත්සන් කරන්න ඕන තැන් වලට මේක මදි.\n\n5. හංගපු විස්තර: යවන්න කලින් හැම පිටුවක්ම ඔයාම බලන්න.\n\n6. App එක පාවිච්චි කරන්නේ ඔයාගේ වගකීමෙන්. App එක පාවිච්චි කරලා හෝ එකේ ප්‍රතිඵල විශ්වාස කරලා වෙන පාඩු වලට, නීතියෙන් ඉඩ දෙන තාක් දුරට, developer වගකියන්නේ නෑ. උදාහරණ: පැනපු දවස්, වැරදි ගෙවීම්, දඩ, නැති වුණ files.\n\nඕනෑකමින් හෝ බරපතල නොසැලකිල්ලෙන් කරන දේවල්, ජීවිතයට හෝ සෞඛ්‍යයට වෙන හානි, සහ නීතියෙන් සීමා කරන්න බැරි දේවල් වලට මේක අදාළ නෑ.\n\nPaperklar රජයේ app එකක් නෙවෙයි, කිසිම රජයේ ආයතනයකට අයිතිත් නෑ.
 stay_here|Your files stay on this phone|ඔයාගේ files මේ phone එකේ විතරයි
 unlock|Unlock %1$s|%1$s අරින්න
 err_open|This file could not be opened|මේ file එක අරින්න බැරි වුණා

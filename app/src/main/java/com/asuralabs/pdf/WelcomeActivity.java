@@ -64,7 +64,13 @@ public class WelcomeActivity extends Base {
             c.addView(row, Ui.wide(this, 16));
         }
         c.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(20), 1));
-        c.addView(Ui.button(this, 0, getString(R.string.w_go), Ui.GREEN, v -> onBackPressed()));
+        TextView a = Ui.text(this, getString(R.string.w_accept), 13, 600, Ui.LINK);
+        a.setGravity(Gravity.CENTER);
+        a.setPadding(0, dp(8), 0, dp(12));
+        a.setAccessibilityDelegate(Ui.asButton());
+        a.setOnClickListener(v -> Legal.terms(this));
+        c.addView(a);
+        c.addView(Ui.button(this, 0, getString(R.string.w_go), Ui.GREEN, v -> { Legal.accept(this); onBackPressed(); }));
         TextView f = Ui.text(this, getString(R.string.w_free) + " " + getString(R.string.stay_here), 13, 400, Ui.GRAY);
         f.setGravity(Gravity.CENTER);
         c.addView(f, Ui.wide(this, 12));

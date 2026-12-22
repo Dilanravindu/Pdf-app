@@ -1,0 +1,35 @@
+name: Build for Google Play
+# Start by hand: Actions > Build for Google Play > Run workflow.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the key is there
+        env: { K: '${{ secrets.KEYSTORE_BASE64 }}', P: '${{ secrets.KEYSTORE_PASSWORD }}' }
+        run: |
+          if [ -z "$K" ] || [ -z "$P" ]; then echo "::error::Add the secrets KEYSTORE_BASE64 and KEYSTORE_PASSWORD first. See store/PLAY-STORE.md"; exit 1; fi
+          echo "$K" | base64 -d > "$RUNNER_TEMP/play.jks"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Build the bundle
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/play.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          export PLAY_VERSION=$((1000 + GITHUB_RUN_NUMBER))
+          gradle --console=plain testDebugUnitTest bundleRelease
+          cp app/build/outputs/bundle/release/app-release.aab Paperklar.aab
+          jarsigner -verify Paperklar.aab | head -3
+      - uses: actions/upload-artifact@v4
+        with: { name: Paperklar-aab, path: Paperklar.aab }
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/play.jks"

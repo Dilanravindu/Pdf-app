@@ -52,7 +52,16 @@ public class HomeActivity extends Base {
     @Override protected void onResume() {
         super.onResume();
         if (stale()) return;
+        if (App.unlocked && App.prefs(this).getBoolean("welcomed", false)) terms();
         fill();
+    }
+
+    private boolean asked;
+
+    private void terms() {
+        if (asked) return;
+        asked = true;
+        Legal.askOnce(this);
     }
 
     private void build() {

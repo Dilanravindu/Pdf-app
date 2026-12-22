@@ -17,7 +17,7 @@ jobs:
       - name: Test and build
         run: |
           set -o pipefail
-          gradle --console=plain testDebugUnitTest assembleRelease 2>&1 | tee build.log
+          gradle --console=plain testDebugUnitTest assembleRelease bundleRelease 2>&1 | tee build.log
           cp app/build/outputs/apk/release/app-release.apk Paperklar.apk
           ls -l Paperklar.apk
       - uses: actions/upload-artifact@v4

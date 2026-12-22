@@ -60,7 +60,7 @@ public class PhoneTest {
 
     @Before public void start() {
         c = ins.getTargetContext();
-        App.prefs(c).edit().putString("lang", "si").putBoolean("welcomed", true).commit();
+        App.prefs(c).edit().putString("lang", "si").putBoolean("welcomed", true).putBoolean("terms", true).commit();
     }
 
     private static String de(LocalDate d) { return d.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")); }
@@ -442,5 +442,68 @@ public class PhoneTest {
         } finally {
             App.prefs(c).edit().putString("look", "phone").commit();
         }
+    }
+
+    @Test public void l_terms() throws Exception {
+        Activity a = open(SettingsActivity.class, null);
+        scrollDown(a);
+        shot("32-settings-below");
+        ins.runOnMainSync(() -> Legal.terms((Base) a));
+        shot("33-terms");
+        ins.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        ins.runOnMainSync(() -> Legal.translation((Base) a));
+        shot("34-translation-note");
+        ins.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        end(a);
+        App.prefs(c).edit().putBoolean("terms", false).commit();
+        Activity h = open(HomeActivity.class, null);
+        shot("35-ask-once");
+        end(h);
+        App.prefs(c).edit().putBoolean("terms", true).commit();
+    }
+
+    /** Pictures for the store: a tidy list, no notification in the way. */
+    @Test public void m_storePictures() throws Exception {
+        c.getSystemService(NotificationManager.class).cancelAll();
+        Doc main = doc();
+        for (Doc d : Store.all(c)) if (d != main) Store.delete(c, d);
+        String[][] more = {{"Hausverwaltung Beispiel, Nebenkostenabrechnung", "Nebenkostenabrechnung, €312.40"}, {"Hochschule Beispiel, Rückmeldung", "Rückmeldung, €146.50"}, {"Beispiel GmbH, Entgeltabrechnung", "Entgeltabrechnung"}};
+        for (int i = more.length - 1; i >= 0; i--) {
+            Doc d = Store.copyOf(c, main, main.copy(), more[i][0]);
+            d.brief = more[i][1];
+            Store.save(c, d);
+        }
+        main.name = "Muster Energie GmbH, Mahnung";
+        Store.save(c, main);
+        for (String lang : new String[]{"en", "si"}) {
+            App.prefs(c).edit().putString("lang", lang).commit();
+            Activity a = open(HomeActivity.class, null);
+            shot("store-" + lang + "-home");
+            end(a);
+            a = open(LetterActivity.class, main);
+            SystemClock.sleep(1500);
+            shot("store-" + lang + "-letter");
+            end(a);
+            a = open(SignActivity.class, main);
+            SystemClock.sleep(1500);
+            click(a, R.string.your_signs);
+            shot("store-" + lang + "-sign");
+            end(a);
+            a = open(HideActivity.class, main);
+            SystemClock.sleep(2000);
+            shot("store-" + lang + "-hide");
+            end(a);
+            a = ins.startActivitySync(new Intent(c, DocActivity.class).putExtra("doc", main.id).putExtra("do", HomeActivity.SIZE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            SystemClock.sleep(1500);
+            shot("store-" + lang + "-send");
+            end(a);
+            App.prefs(c).edit().putString("look", "dark").commit();
+            a = open(LetterActivity.class, main);
+            SystemClock.sleep(1500);
+            shot("store-" + lang + "-dark");
+            end(a);
+            App.prefs(c).edit().putString("look", "phone").commit();
+        }
+        App.prefs(c).edit().putString("lang", "si").commit();
     }
 }

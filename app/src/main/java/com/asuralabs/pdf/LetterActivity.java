@@ -126,9 +126,13 @@ public class LetterActivity extends Base {
             x.setTextIsSelectable(true);
             x.setPadding(dp(16), dp(16), dp(16), dp(16));
             x.setBackground(Ui.box(this, Ui.CARD, 6));
-            body.addView(Ui.text(this, getString(R.string.translate_b, lang), 16, 700, Ui.INK), Ui.wide(this, 20));
+            body.addView(Ui.text(this, getString(R.string.translated_h, lang), 16, 700, Ui.INK), Ui.wide(this, 20));
             body.addView(x, Ui.wide(this, 8));
-            body.addView(Ui.text(this, getString(R.string.translate_by), 12, 400, Ui.GRAY), Ui.wide(this, 6));
+            TextView by = Ui.text(this, getString(R.string.translate_by), 13, 600, Ui.LINK);
+            by.setPadding(0, dp(8), 0, dp(8));
+            by.setAccessibilityDelegate(Ui.asButton());
+            by.setOnClickListener(v -> Legal.translation(this));
+            body.addView(by);
         }
         if (letter.iban != null) body.addView(Ui.button(this, R.drawable.ic_qr, getString(R.string.pay_qr), Ui.SOFT, v -> qrForm()), Ui.wide(this, 10));
         body.addView(Ui.button(this, R.drawable.ic_reply, getString(R.string.reply_b), Ui.SOFT, v -> startActivity(new Intent(this, ReplyActivity.class)
