@@ -1,6 +1,6 @@
-# Kolaya (කොළය)
+# Paperklar
 
-ලියවිලි scan කරලා, ජර්මන් ලිපි තේරුම් අරන්, අත්සන් කරලා, යවන free Android app එකක්. නම තාවකාලිකයි.
+ලියවිලි scan කරලා, ජර්මන් ලිපි තේරුම් අරන්, අත්සන් කරලා, යවන free Android app එකක්.
 
 - **තේරුම් ගන්න:** ලිපි වර්ගය, ගාණ, අන්තිම දවස, මතක් කිරීම, පරිවර්තනය (භාෂා 20ක්)
 - **අත්සන් කරන්න:** save කරගත්ත අත්සන, දවස, වචන
@@ -9,7 +9,7 @@
 
 ලියවිලි කියවන්නෙයි පරිවර්තනය කරන්නෙයි phone එකේමයි. App එකට server එකක් නෑ.
 
-**APK:** Releases > latest > Kolaya.apk
+**APK:** Releases > latest > Paperklar.apk
 
 `tools/strings.py` එකෙන් සිංහල සහ English texts හැදෙනවා, `tools/icons.py` එකෙන් icons. Emulator test එකේ screenshots `ci-log` branch එකේ.
 

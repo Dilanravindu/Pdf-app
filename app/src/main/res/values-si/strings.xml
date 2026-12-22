@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
-  <string name="app_name">කොළය</string>
+  <string name="app_name">Paperklar</string>
   <string name="search">ඔයාගේ ලියවිලි හොයන්න</string>
   <string name="settings">Settings</string>
   <string name="back">ආපහු</string>

@@ -29,7 +29,7 @@ final class Scan {
             } catch (IntentSender.SendIntentException e) {
                 fallback(a);
             }
-        }).addOnFailureListener(e -> { android.util.Log.w("Kolaya", "scanner", e); fallback(a); });
+        }).addOnFailureListener(e -> { android.util.Log.w("Paperklar", "scanner", e); fallback(a); });
     }
 
     private static void fallback(Base a) {

@@ -106,7 +106,7 @@ abstract class Base extends Activity {
                 T v = job.call();
                 App.UI.post(() -> { if (alive()) done.run(v); });
             } catch (Exception | OutOfMemoryError e) {
-                android.util.Log.w("Kolaya", "work failed", e);
+                android.util.Log.w("Paperklar", "work failed", e);
                 Exception x = e instanceof Exception ? (Exception) e : new RuntimeException(e);
                 App.UI.post(() -> { if (alive()) bad.run(x); });
             }

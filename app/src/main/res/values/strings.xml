@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by tools/strings.py -->
 <resources>
-  <string name="app_name">Kolaya</string>
+  <string name="app_name">Paperklar</string>
   <string name="search">Search your documents</string>
   <string name="settings">Settings</string>
   <string name="back">Back</string>

@@ -3,7 +3,7 @@
 import os
 from xml.sax.saxutils import escape
 T = r'''
-app_name|Kolaya|කොළය
+app_name|Paperklar|Paperklar
 search|Search your documents|ඔයාගේ ලියවිලි හොයන්න
 settings|Settings|Settings
 back|Back|ආපහු

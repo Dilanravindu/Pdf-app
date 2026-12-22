@@ -28,7 +28,7 @@ final class Reader {
                 try {
                     page(d, p);
                 } catch (Exception | OutOfMemoryError e) {
-                    android.util.Log.w("Kolaya", "read page", e);
+                    android.util.Log.w("Paperklar", "read page", e);
                     ok = false;
                 }
             }
@@ -37,7 +37,7 @@ final class Reader {
                     d.describe();
                     Store.save(App.me, d);
                 } catch (Exception e) {
-                    android.util.Log.w("Kolaya", "describe", e);
+                    android.util.Log.w("Paperklar", "describe", e);
                 }
             }
             boolean all = ok;

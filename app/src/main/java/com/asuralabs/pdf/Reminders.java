@@ -39,7 +39,7 @@ public class Reminders extends BroadcastReceiver {
                 out.add(x);
             }
         } catch (JSONException e) {
-            android.util.Log.w("Kolaya", "reminders", e);
+            android.util.Log.w("Paperklar", "reminders", e);
         }
         out.sort((a, b) -> a.day.compareTo(b.day));
         return out;

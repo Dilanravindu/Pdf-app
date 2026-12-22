@@ -57,7 +57,7 @@ public class SettingsActivity extends Base {
         in.addView(lock, Ui.wide(this, 10));
 
         in.addView(row(getString(R.string.s_backup), getString(R.string.s_backup_d), v -> startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
-            .addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip").putExtra(Intent.EXTRA_TITLE, "Kolaya backup " + java.time.LocalDate.now() + ".zip"), BACKUP)), Ui.wide(this, 10));
+            .addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip").putExtra(Intent.EXTRA_TITLE, "Paperklar backup " + java.time.LocalDate.now() + ".zip"), BACKUP)), Ui.wide(this, 10));
         in.addView(row(getString(R.string.s_restore), "", v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), RESTORE)), Ui.wide(this, 10));
 

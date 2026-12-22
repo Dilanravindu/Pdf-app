@@ -86,7 +86,7 @@ final class Img {
                 Bitmap n = load(f, max);
                 App.UI.post(() -> { THUMBS.put(key, n); if (key.equals(v.getTag())) v.setImageBitmap(n); });
             } catch (IOException | RuntimeException | OutOfMemoryError e) {
-                android.util.Log.w("Kolaya", "thumb", e);
+                android.util.Log.w("Paperklar", "thumb", e);
             }
         });
     }

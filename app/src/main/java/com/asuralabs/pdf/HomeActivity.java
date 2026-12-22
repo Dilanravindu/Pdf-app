@@ -353,7 +353,7 @@ public class HomeActivity extends Base {
                 return n.isEmpty() ? null : n.length() > 80 ? n.substring(0, 80) : n;
             }
         } catch (RuntimeException e) {
-            android.util.Log.w("Kolaya", "name", e);
+            android.util.Log.w("Paperklar", "name", e);
         }
         return null;
     }

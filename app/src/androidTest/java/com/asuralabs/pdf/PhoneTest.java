@@ -192,10 +192,10 @@ public class PhoneTest {
         try {
             s = Translate.letter(doc(), "en");
         } catch (Exception e) {
-            android.util.Log.w("Kolaya", "translation not possible here", e);
+            android.util.Log.w("Paperklar", "translation not possible here", e);
             return;
         }
-        android.util.Log.i("Kolaya", "translated: " + s.replace('\n', '|'));
+        android.util.Log.i("Paperklar", "translated: " + s.replace('\n', '|'));
         assertTrue(s, s.contains("84"));
         Activity a = open(LetterActivity.class, doc());
         SystemClock.sleep(1000);
@@ -293,7 +293,7 @@ public class PhoneTest {
         try (ParcelFileDescriptor fd = ParcelFileDescriptor.open(full, ParcelFileDescriptor.MODE_READ_ONLY); PdfRenderer r = new PdfRenderer(fd)) { assertEquals(6, r.getPageCount()); }
         File small = Share.pdf(c, m, 1_000_000);
         assertNotNull(small);
-        android.util.Log.i("Kolaya", "sizes " + all + " -> " + small.length());
+        android.util.Log.i("Paperklar", "sizes " + all + " -> " + small.length());
         assertTrue(small.length() <= 1_000_000);
         Doc back = Store.create(c, "x");
         Store.addPdf(c, back, Uri.fromFile(small));

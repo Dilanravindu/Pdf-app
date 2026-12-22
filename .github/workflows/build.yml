@@ -18,15 +18,15 @@ jobs:
         run: |
           set -o pipefail
           gradle --console=plain testDebugUnitTest assembleDebug 2>&1 | tee build.log
-          cp app/build/outputs/apk/debug/app-debug.apk Kolaya.apk
-          ls -l Kolaya.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Paperklar.apk
+          ls -l Paperklar.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Kolaya-apk, path: Kolaya.apk }
+        with: { name: Paperklar-apk, path: Paperklar.apk }
       - name: Put the APK under Releases
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest Kolaya.apk --title "Kolaya (build ${{ github.run_number }})" --notes "Phone එකෙන් Kolaya.apk download කරලා install කරන්න." --target "${{ github.sha }}"
+          gh release create latest Paperklar.apk --title "Paperklar (build ${{ github.run_number }})" --notes "Phone එකෙන් Paperklar.apk download කරලා install කරන්න." --target "${{ github.sha }}"
 
   phone:
     name: Try it on an emulator
