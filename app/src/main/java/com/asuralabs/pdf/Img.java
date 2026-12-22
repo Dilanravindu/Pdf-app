@@ -42,11 +42,17 @@ final class Img {
         if (m > max) d.setTargetSize(Math.max(1, Math.round(w * (float) max / m)), Math.max(1, Math.round(h * (float) max / m)));
     }
 
+    private static final java.util.concurrent.ConcurrentHashMap<String, int[]> SIZES = new java.util.concurrent.ConcurrentHashMap<>();
+
     static int[] size(File f) {
+        int[] known = SIZES.get(f.getPath());
+        if (known != null) return known;
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(f.getPath(), o);
-        return new int[]{Math.max(1, o.outWidth), Math.max(1, o.outHeight)};
+        int[] s = {Math.max(1, o.outWidth), Math.max(1, o.outHeight)};
+        if (o.outWidth > 0) SIZES.put(f.getPath(), s);
+        return s;
     }
 
     static void save(Bitmap b, File f, int quality) throws IOException {
@@ -71,6 +77,7 @@ final class Img {
     }
 
     static void forget(File f) {
+        SIZES.remove(f.getPath());
         for (String k : THUMBS.snapshot().keySet()) if (k.startsWith(f.getPath())) THUMBS.remove(k);
     }
 

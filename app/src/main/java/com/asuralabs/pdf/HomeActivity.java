@@ -30,7 +30,6 @@ import java.util.Locale;
 public class HomeActivity extends Base {
     static final int OPEN = 0, LETTER = 1, SIGN = 2, HIDE = 3, SIZE = 4, TEXT = 5, IDCARD = 6;
     private int next = OPEN;
-    private String lang;
     private LinearLayout list, soon;
     private TextView listTitle;
     private EditText search;
@@ -38,7 +37,6 @@ public class HomeActivity extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (b != null) next = b.getInt("next");
-        lang = App.lang(this);
         build();
         if (b == null) incoming(getIntent());
         if (!App.prefs(this).getBoolean("welcomed", false)) {
@@ -53,7 +51,7 @@ public class HomeActivity extends Base {
 
     @Override protected void onResume() {
         super.onResume();
-        if (!lang.equals(App.lang(this))) { recreate(); return; }
+        if (stale()) return;
         fill();
     }
 
@@ -65,16 +63,16 @@ public class HomeActivity extends Base {
         TextView name = Ui.text(this, getString(R.string.app_name), 28, 800, Ui.INK);
         name.setAccessibilityHeading(true);
         top.addView(name, Ui.share(-2));
-        top.addView(Ui.iconButton(this, R.drawable.ic_gear, getString(R.string.settings), 0xFFE1E8E4, v -> startActivity(new Intent(this, SettingsActivity.class))));
+        top.addView(Ui.iconButton(this, R.drawable.ic_gear, getString(R.string.settings), Ui.SOFT, v -> startActivity(new Intent(this, SettingsActivity.class))));
         c.addView(top);
 
         LinearLayout hero = Ui.row(this);
         hero.setPadding(dp(22), dp(20), dp(20), dp(20));
-        hero.setBackground(Ui.tap(this, Ui.INK, 20));
+        hero.setBackground(Ui.tap(this, Ui.DEEP, 20));
         LinearLayout words = Ui.col(this);
-        TextView big = Ui.text(this, getString(R.string.scan_title), 24, 700, Ui.WHITE);
+        TextView big = Ui.text(this, getString(R.string.scan_title), 24, 700, Ui.ON);
         words.addView(big);
-        TextView go = Ui.text(this, getString(R.string.open_camera), 15, 700, Ui.INK);
+        TextView go = Ui.text(this, getString(R.string.open_camera), 15, 700, Ui.BLACK);
         go.setPadding(dp(18), dp(11), dp(18), dp(11));
         go.setBackground(Ui.box(this, Ui.YELLOW, 10));
         words.addView(go, Ui.lp(-2, -2, 0, dp(26), 0, 0));
@@ -97,7 +95,7 @@ public class HomeActivity extends Base {
             {R.drawable.ic_merge, R.string.t_merge, -1}, {R.drawable.ic_photo, R.string.t_photo, -2}, {R.drawable.ic_reply, R.string.t_reply, -3}, {R.drawable.ic_idcard, R.string.t_id, -4}};
         LinearLayout card = Ui.col(this);
         card.setPadding(dp(6), dp(10), dp(6), dp(8));
-        card.setBackground(Ui.box(this, Ui.WHITE, 18));
+        card.setBackground(Ui.box(this, Ui.CARD, 18));
         LinearLayout row = null;
         for (int i = 0; i < tools.length; i++) {
             if (i % 4 == 0) {
@@ -109,8 +107,8 @@ public class HomeActivity extends Base {
             LinearLayout t = Ui.col(this);
             t.setGravity(Gravity.CENTER_HORIZONTAL);
             t.setPadding(dp(3), dp(8), dp(3), dp(8));
-            t.setBackground(Ui.tap(this, Ui.WHITE, 12));
-            ImageView ic = Ui.icon(this, tools[i][0], Ui.GREEN, 48);
+            t.setBackground(Ui.tap(this, Ui.CARD, 12));
+            ImageView ic = Ui.icon(this, tools[i][0], Ui.LINK, 48);
             ic.setPadding(dp(12), dp(12), dp(12), dp(12));
             ic.setBackground(Ui.box(this, Ui.GROUND, 15));
             t.addView(ic);
@@ -133,7 +131,7 @@ public class HomeActivity extends Base {
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int d) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int d) {}
-            @Override public void afterTextChanged(Editable s) { fill(); }
+            @Override public void afterTextChanged(Editable s) { App.UI.removeCallbacks(again); App.UI.postDelayed(again, 180); }
         });
         c.addView(search, Ui.wide(this, 10));
         list = Ui.col(this);
@@ -162,7 +160,7 @@ public class HomeActivity extends Base {
         if (q.isEmpty()) { show(docs, q); return; }
         work(() -> {
             List<Doc> hit = new ArrayList<>();
-            for (Doc d : docs) if (d.name.toLowerCase(Locale.ROOT).contains(q) || d.text().toLowerCase(Locale.ROOT).contains(q)) hit.add(d);
+            for (Doc d : docs) if (d.contains(q)) hit.add(d);
             return hit;
         }, hit -> { if (q.equals(search.getText().toString().trim().toLowerCase(Locale.ROOT))) show(hit, q); });
     }
@@ -178,7 +176,7 @@ public class HomeActivity extends Base {
         if (docs.isEmpty() && q.isEmpty()) {
             LinearLayout e = Ui.row(this);
             e.setPadding(dp(16), dp(16), dp(16), dp(16));
-            e.setBackground(Ui.ring(this, Ui.GROUND, 16, 1, 0xFFC9D3CE));
+            e.setBackground(Ui.ring(this, Ui.GROUND, 16, 1, Ui.EDGE));
             e.addView(Ui.icon(this, R.drawable.ic_pdf, Ui.GRAY, 30));
             LinearLayout t = Ui.col(this);
             t.addView(Ui.text(this, getString(R.string.no_docs_title), 15, 600, Ui.INK));
@@ -202,12 +200,13 @@ public class HomeActivity extends Base {
             Reminders.Item x = l.get(i);
             LinearLayout r = Ui.row(this);
             r.setPadding(dp(14), dp(11), dp(14), dp(11));
-            r.setBackground(Ui.tap(this, i == 0 ? Ui.YELLOW : Ui.WHITE, 14));
+            r.setBackground(Ui.tap(this, i == 0 ? Ui.YELLOW : Ui.CARD, 14));
+            int on = i == 0 ? Ui.BLACK : Ui.INK;
             LinearLayout t = Ui.col(this);
-            t.addView(Ui.line(Ui.text(this, x.title, 15, 600, Ui.INK)));
-            t.addView(Ui.text(this, Dates.show(this, x.day) + (x.amount.isEmpty() ? "" : ", " + x.amount), 13, 500, i == 0 ? Ui.INK : Ui.GRAY));
+            t.addView(Ui.line(Ui.text(this, x.title, 15, 600, on)));
+            t.addView(Ui.text(this, Dates.show(this, x.day) + (x.amount.isEmpty() ? "" : ", " + x.amount), 13, 500, i == 0 ? Ui.BLACK : Ui.GRAY));
             r.addView(t, Ui.share(-2));
-            r.addView(Ui.text(this, Dates.left(this, x.day), 14, 700, Ui.INK), Ui.lp(-2, -2, dp(10), 0, 0, 0));
+            r.addView(Ui.text(this, Dates.left(this, x.day), 14, 700, on), Ui.lp(-2, -2, dp(10), 0, 0, 0));
             r.setOnClickListener(v -> open(LetterActivity.class, Store.get(this, x.doc)));
             soon.addView(r, Ui.wide(this, 8));
         }
@@ -218,7 +217,7 @@ public class HomeActivity extends Base {
         r.setPadding(0, dp(9), 0, dp(9));
         ImageView th = new ImageView(this);
         th.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        th.setBackground(Ui.ring(this, Ui.WHITE, 3, 1, 0xFFB4C1BB));
+        th.setBackground(Ui.ring(this, Ui.PAPER, 3, 1, Ui.EDGE));
         th.setPadding(1, 1, 1, 1);
         r.addView(th, Ui.lp(dp(36), dp(46), 0, 0, dp(14), 0));
         Img.into(th, d.image(d.copy().get(0)), 200);
@@ -306,6 +305,7 @@ public class HomeActivity extends Base {
     private void load(List<Uri> uris, int kind) {
         busy(R.string.opening);
         boolean card = next == IDCARD;
+        App.READER.execute(Reader::warm);
         work(() -> {
             String stamp = Dates.stamp(), name = getString(card ? R.string.doc_id : kind == Scan.PHOTOS ? R.string.doc_photo : R.string.doc_scan, stamp);
             boolean auto = !card;
@@ -314,7 +314,10 @@ public class HomeActivity extends Base {
             doc.auto = auto;
             try {
                 if (card) { Bitmap b = twoSides(uris); Store.addPage(doc, b); b.recycle(); }
-                else for (Uri u : uris) { if (kind == Scan.PDF) Store.addPdf(this, doc, u); else Store.addPhoto(this, doc, u); }
+                else for (int i = 0; i < uris.size(); i++) {
+                    if (kind == Scan.PDF) Store.addPdf(this, doc, uris.get(i), (n, all) -> step(R.string.opening, n, all));
+                    else { Store.addPhoto(this, doc, uris.get(i)); step(R.string.opening, i + 1, uris.size()); }
+                }
                 if (uris.size() > 1) doc.original().delete();
                 Store.save(this, doc);
             } catch (Exception | OutOfMemoryError e) {

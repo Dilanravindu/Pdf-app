@@ -58,7 +58,7 @@ public class SignActivity extends Base {
 
         LinearLayout p = Ui.col(this);
         p.setPadding(dp(20), dp(12), dp(20), dp(16));
-        p.setBackground(Ui.box(this, Ui.WHITE, 22));
+        p.setBackground(Ui.box(this, Ui.CARD, 22));
         LinearLayout t = Ui.row(this);
         t.addView(Ui.text(this, getString(R.string.your_signs), 16, 700, Ui.INK), Ui.share(-2));
         inks = new LinearLayout(this);
@@ -71,7 +71,7 @@ public class SignActivity extends Base {
         p.addView(hs, Ui.wide(this, 6));
         TextView help = Ui.text(this, getString(R.string.sign_help), 13, 400, Ui.GRAY);
         p.addView(help, Ui.wide(this, 9));
-        TextView law = Ui.text(this, getString(R.string.law_short), 13, 600, Ui.GREEN);
+        TextView law = Ui.text(this, getString(R.string.law_short), 13, 600, Ui.LINK);
         law.setPadding(0, dp(8), 0, dp(6));
         law.setAccessibilityDelegate(Ui.asButton());
         law.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(R.string.law_title).setMessage(R.string.sign_law).setPositiveButton(R.string.ok, null).show());
@@ -105,12 +105,12 @@ public class SignActivity extends Base {
 
     private void inkButtons() {
         inks.removeAllViews();
-        int[] colors = {BLUE, Ui.INK};
+        int[] colors = {BLUE, Ui.BLACK};
         for (int i = 0; i < 2; i++) {
             int col = colors[i];
             FrameLayout f = new FrameLayout(this);
             View dot = new View(this);
-            dot.setBackground(Ui.ring(this, col, 14, ink == col ? 3 : 0, Ui.YELLOW));
+            dot.setBackground(Ui.ring(this, col, 14, ink == col ? 3 : 1, ink == col ? Ui.YELLOW : Ui.EDGE));
             f.addView(dot, new FrameLayout.LayoutParams(dp(28), dp(28), Gravity.CENTER));
             f.setContentDescription(getString(i == 0 ? R.string.blue_ink : R.string.black_ink));
             f.setSelected(ink == col);
@@ -133,13 +133,13 @@ public class SignActivity extends Base {
             v.setColorFilter(ink, PorterDuff.Mode.SRC_IN);
             v.setScaleType(ImageView.ScaleType.FIT_CENTER);
             v.setPadding(dp(10), dp(8), dp(10), dp(8));
-            v.setBackground(Ui.tap(this, Ui.GROUND, 12));
+            v.setBackground(Ui.ring(this, Ui.PAPER, 12, 1, Ui.EDGE));
             v.setContentDescription(getString(R.string.your_signs));
             v.setOnClickListener(k -> put(BitmapFactory.decodeFile(x.getPath()), 0.3f));
             v.setOnLongClickListener(k -> { ask(R.string.remove_sign_q, 0, R.string.delete, () -> { x.delete(); fill(); }); return true; });
             signs.addView(v, Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
         }
-        signs.addView(small(R.drawable.ic_plus, R.string.draw_new, Ui.INK, Ui.WHITE, v -> draw()), Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
+        signs.addView(small(R.drawable.ic_plus, R.string.draw_new, Ui.INK, Ui.CARD, v -> draw()), Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
         signs.addView(small(R.drawable.ic_date, R.string.add_date, Ui.GROUND, Ui.INK, v -> put(words(Dates.stamp()), 0.16f)), Ui.lp(dp(84), dp(86), 0, 0, dp(9), 0));
         signs.addView(small(R.drawable.ic_text, R.string.add_words, Ui.GROUND, Ui.INK, v -> askWords()), Ui.lp(dp(84), dp(86), 0, 0, 0, 0));
         signs.setTag(f.length);

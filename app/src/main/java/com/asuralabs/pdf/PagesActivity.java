@@ -50,11 +50,11 @@ public class PagesActivity extends Base {
         c.addView(g, new LinearLayout.LayoutParams(-1, 0, 1));
         bar = new LinearLayout(this);
         bar.setPadding(dp(8), dp(8), dp(8), dp(10));
-        bar.setBackgroundColor(Ui.WHITE);
+        bar.setBackgroundColor(Ui.CARD);
         Object[][] t = {{R.drawable.ic_left, R.string.p_left}, {R.drawable.ic_right, R.string.p_right}, {R.drawable.ic_rotate, R.string.p_rotate}, {R.drawable.ic_split, R.string.p_split}, {R.drawable.ic_trash, R.string.delete}};
         for (int i = 0; i < t.length; i++) {
             int k = i;
-            bar.addView(Ui.tile(this, (Integer) t[i][0], getString((Integer) t[i][1]), Ui.WHITE, Ui.INK, true, v -> act(k)), Ui.share(dp(92)));
+            bar.addView(Ui.tile(this, (Integer) t[i][0], getString((Integer) t[i][1]), Ui.CARD, Ui.INK, true, v -> act(k)), Ui.share(dp(92)));
         }
         c.addView(bar);
         root.addView(c, Ui.full());
@@ -70,7 +70,7 @@ public class PagesActivity extends Base {
             FrameLayout.LayoutParams p = Ui.full();
             p.setMargins(dp(9), dp(9), dp(9), dp(9));
             f.addView(im, p);
-            TextView n = Ui.text(this, "", 14, 700, Ui.INK);
+            TextView n = Ui.text(this, "", 14, 700, Ui.BLACK);
             n.setGravity(Gravity.CENTER);
             FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(dp(30), dp(28));
             q.setMargins(dp(8), dp(8), 0, 0);
@@ -78,12 +78,12 @@ public class PagesActivity extends Base {
             f.setLayoutParams(new GridView.LayoutParams(-1, dp(226)));
         }
         boolean on = chosen.contains(i);
-        f.setBackground(on ? Ui.ring(this, Ui.SOFT, 12, 3, Ui.GREEN) : Ui.box(this, Ui.SOFT, 12));
+        f.setBackground(on ? Ui.ring(this, Ui.SOFT, 12, 3, Ui.LINK) : Ui.box(this, Ui.SOFT, 12));
         f.setSelected(on);
         Img.into((ImageView) f.getChildAt(0), doc.image(doc.copy().get(i)), 520);
         TextView n = (TextView) f.getChildAt(1);
         n.setText(String.valueOf(i + 1));
-        n.setBackground(Ui.box(this, on ? Ui.YELLOW : Ui.WHITE, 8));
+        n.setBackground(Ui.box(this, on ? Ui.YELLOW : Ui.PAPER, 8));
         return f;
     }
 

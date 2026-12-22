@@ -9,4 +9,4 @@ adb shell settings put global hide_error_dialogs 1
 timeout 900 adb shell am instrument -w com.asuralabs.pdf.test/androidx.test.runner.AndroidJUnitRunner | tee out/tests.txt
 adb pull /sdcard/Android/data/com.asuralabs.pdf/files/shots out/ || true
 adb logcat -d -v brief | grep -E "Paperklar|AndroidRuntime|FATAL" | tail -300 > out/logcat.txt
-grep -q "^OK (" out/tests.txt
+grep -q "^OK (" out/tests.txt && grep -q "release ok" out/speed.txt

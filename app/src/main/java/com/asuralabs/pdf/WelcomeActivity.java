@@ -21,7 +21,7 @@ public class WelcomeActivity extends Base {
         String[][] l = {{"si", "සිංහල"}, {"en", "English"}};
         for (String[] x : l) {
             boolean on = App.lang(this).equals(x[0]);
-            TextView t = Ui.text(this, x[1], 15, 600, on ? Ui.WHITE : Ui.INK);
+            TextView t = Ui.text(this, x[1], 15, 600, on ? Ui.CARD : Ui.INK);
             t.setGravity(Gravity.CENTER);
             t.setMinHeight(dp(48));
             t.setPadding(dp(18), 0, dp(18), 0);
@@ -42,7 +42,7 @@ public class WelcomeActivity extends Base {
         art.setImageDrawable(d);
         art.setScaleType(ImageView.ScaleType.FIT_CENTER);
         art.setPadding(0, dp(26), 0, dp(26));
-        art.setBackground(Ui.box(this, Ui.INK, 24));
+        art.setBackground(Ui.box(this, Ui.DEEP, 24));
         c.addView(art, Ui.lp(-1, dp(214), 0, dp(18), 0, 0));
 
         TextView t = Ui.text(this, getString(R.string.w_title), 28, 800, Ui.INK);
@@ -51,7 +51,7 @@ public class WelcomeActivity extends Base {
         int[][] rows = {{R.drawable.ic_photo, R.string.w_1, R.string.w_1d}, {R.drawable.ic_letter, R.string.w_2, R.string.w_2d}, {R.drawable.ic_send, R.string.w_3, R.string.w_3d}};
         for (int[] r : rows) {
             LinearLayout row = Ui.row(this);
-            ImageView i = Ui.icon(this, r[0], Ui.GREEN, 48);
+            ImageView i = Ui.icon(this, r[0], Ui.LINK, 48);
             i.setPadding(dp(12), dp(12), dp(12), dp(12));
             i.setBackground(Ui.box(this, Ui.SOFT, 15));
             row.addView(i);

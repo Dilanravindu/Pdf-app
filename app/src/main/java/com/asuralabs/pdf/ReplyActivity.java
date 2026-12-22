@@ -57,9 +57,10 @@ public class ReplyActivity extends Base {
             Templates.Kind t = Templates.Kind.values()[i];
             LinearLayout l = Ui.col(this);
             l.setPadding(dp(16), dp(14), dp(16), dp(15));
-            l.setBackground(Ui.tap(this, Ui.WHITE, 14));
+            l.setBackground(Ui.tap(this, Ui.CARD, 14));
             l.addView(Ui.text(this, getString(k[i][0]), 17, 700, Ui.INK));
             l.addView(Ui.text(this, getString(k[i][1]), 14, 400, Ui.GRAY), Ui.wide(this, 2));
+            l.setContentDescription(getString(k[i][0]));
             l.setAccessibilityDelegate(Ui.asButton());
             l.setOnClickListener(v -> { kind = t; form(); });
             c.addView(l, Ui.wide(this, 10));

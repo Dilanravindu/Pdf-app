@@ -19,11 +19,28 @@ import android.widget.TextView;
 
 /** Colours, type and the few building blocks every screen is made of. */
 final class Ui {
-    static final int GROUND = 0xFFF1F4F2, INK = 0xFF10201C, GREEN = 0xFF0B5A44, YELLOW = 0xFFFFD43B, SOFT = 0xFFDDE5E1,
-        LINE = 0xFFD9E1DD, GRAY = 0xFF52635C, WHITE = Color.WHITE, MARK = 0xFFFFE27A;
+    /** The same in both looks: text on dark areas, ink and paper of documents. */
+    static final int ON = Color.WHITE, PAPER = Color.WHITE, BLACK = 0xFF10201C, YELLOW = 0xFFFFD43B, MARK = 0xFFFFE27A;
+    /** Change with the look. DEEP: dark areas with white text. GREEN: filled buttons. LINK: green words and icons. */
+    static int GROUND, CARD, SOFT, INK, GRAY, GREEN, LINK, DEEP, LINE, EDGE;
     private static final Typeface[] FACES = new Typeface[10];
 
+    static { night(false); }
+
     private Ui() {}
+
+    static void night(boolean on) {
+        GROUND = on ? 0xFF0E1513 : 0xFFF1F4F2;
+        CARD = on ? 0xFF19231F : 0xFFFFFFFF;
+        SOFT = on ? 0xFF283630 : 0xFFDDE5E1;
+        INK = on ? 0xFFEAF0ED : 0xFF10201C;
+        GRAY = on ? 0xFFA6B5AE : 0xFF52635C;
+        GREEN = on ? 0xFF14765A : 0xFF0B5A44;
+        LINK = on ? 0xFF74D3B1 : 0xFF0B5A44;
+        DEEP = on ? 0xFF1F302A : 0xFF10201C;
+        LINE = on ? 0xFF2A3832 : 0xFFD9E1DD;
+        EDGE = on ? 0xFF44564E : 0xFFB9C5BF;
+    }
 
     static int dp(Context c, float v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
 
@@ -64,7 +81,7 @@ final class Ui {
 
     static Drawable tap(Context c, int color, float radius) {
         boolean dark = Color.luminance(color) < 0.3f && Color.alpha(color) > 100;
-        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x33FFFFFF : 0x2210201C), box(c, color, radius), box(c, Color.WHITE, radius));
+        return new RippleDrawable(ColorStateList.valueOf(dark || INK != BLACK ? 0x33FFFFFF : 0x2210201C), box(c, color, radius), box(c, Color.WHITE, radius));
     }
 
     static Drawable ring(Context c, int fill, float radius, int stroke, int color) {
@@ -105,7 +122,7 @@ final class Ui {
 
     /** A wide button with an optional icon. */
     static LinearLayout button(Context c, int icon, CharSequence label, int bg, View.OnClickListener l) {
-        int fg = Color.luminance(bg) < 0.3f ? WHITE : INK;
+        int fg = Color.luminance(bg) < 0.3f ? ON : BLACK;
         LinearLayout b = row(c);
         b.setGravity(Gravity.CENTER);
         b.setMinimumHeight(dp(c, 54));
@@ -137,7 +154,7 @@ final class Ui {
         b.setGravity(centered ? Gravity.CENTER : Gravity.START | Gravity.TOP);
         b.setPadding(dp(c, centered ? 3 : 12), dp(c, centered ? 8 : 13), dp(c, centered ? 4 : 8), dp(c, 10));
         b.setBackground(tap(c, bg, 14));
-        b.addView(icon(c, icon, fg == INK ? GREEN : fg, 24));
+        b.addView(icon(c, icon, fg == INK ? LINK : fg, 24));
         TextView t = text(c, label, centered ? 12.5f : 13.5f, 600, fg);
         t.setMaxLines(2);
         t.setEllipsize(TextUtils.TruncateAt.END);
@@ -164,8 +181,9 @@ final class Ui {
         e.setInputType(type);
         e.setTextSize(16);
         e.setTextColor(INK);
+        e.setHintTextColor(GRAY);
         e.setTypeface(face(c, 500));
-        e.setBackground(ring(c, WHITE, 11, 1, 0xFFB4C1BB));
+        e.setBackground(ring(c, CARD, 11, 1, EDGE));
         e.setPadding(dp(c, 13), dp(c, 11), dp(c, 13), dp(c, 11));
         e.setMinimumHeight(dp(c, 48));
         return e;

@@ -96,7 +96,7 @@ public class LetterActivity extends Base {
             facts.addView(fact(getString(R.string.amount), Dates.money(letter.amount), "", false), q);
         }
         body.addView(facts, Ui.wide(this, 18));
-        TextView change = Ui.text(this, getString(letter.deadline == null ? R.string.set_date : R.string.change_date), 14, 600, Ui.GREEN);
+        TextView change = Ui.text(this, getString(letter.deadline == null ? R.string.set_date : R.string.change_date), 14, 600, Ui.LINK);
         change.setPadding(0, dp(12), dp(16), dp(12));
         change.setAccessibilityDelegate(Ui.asButton());
         change.setOnClickListener(v -> pickDate());
@@ -125,7 +125,7 @@ public class LetterActivity extends Base {
             TextView x = Ui.text(this, translated, 16, 400, Ui.INK);
             x.setTextIsSelectable(true);
             x.setPadding(dp(16), dp(16), dp(16), dp(16));
-            x.setBackground(Ui.box(this, Ui.WHITE, 6));
+            x.setBackground(Ui.box(this, Ui.CARD, 6));
             body.addView(Ui.text(this, getString(R.string.translate_b, lang), 16, 700, Ui.INK), Ui.wide(this, 20));
             body.addView(x, Ui.wide(this, 8));
             body.addView(Ui.text(this, getString(R.string.translate_by), 12, 400, Ui.GRAY), Ui.wide(this, 6));
@@ -141,13 +141,13 @@ public class LetterActivity extends Base {
     private LinearLayout fact(String label, String value, String note, boolean dark) {
         LinearLayout l = Ui.col(this);
         l.setPadding(dp(15), dp(14), dp(13), dp(14));
-        l.setBackground(dark ? Ui.tap(this, Ui.INK, 16) : Ui.box(this, Ui.WHITE, 16));
-        l.addView(Ui.text(this, label, 14, 400, dark ? Ui.WHITE : Ui.GRAY));
+        l.setBackground(dark ? Ui.tap(this, Ui.DEEP, 16) : Ui.box(this, Ui.CARD, 16));
+        l.addView(Ui.text(this, label, 14, 400, dark ? Ui.ON : Ui.GRAY));
         TextView v = Ui.text(this, value, 23, 700, dark ? Ui.YELLOW : Ui.INK);
         v.setMaxLines(1);
         v.setAutoSizeTextTypeUniformWithConfiguration(14, 23, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         l.addView(v, Ui.lp(-1, dp(36), 0, dp(2), 0, 0));
-        if (!note.isEmpty()) l.addView(Ui.text(this, note, 14, 400, dark ? Ui.WHITE : Ui.GRAY), Ui.wide(this, 2));
+        if (!note.isEmpty()) l.addView(Ui.text(this, note, 14, 400, dark ? Ui.ON : Ui.GRAY), Ui.wide(this, 2));
         return l;
     }
 

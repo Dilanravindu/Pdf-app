@@ -27,13 +27,13 @@
     </activity>
     <activity android:name=".DocActivity"/>
     <activity android:name=".LetterActivity"/>
-    <activity android:name=".SignActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
-    <activity android:name=".HideActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"/>
+    <activity android:name=".SignActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
+    <activity android:name=".HideActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"/>
     <activity android:name=".PagesActivity"/>
-    <activity android:name=".ReplyActivity" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
+    <activity android:name=".ReplyActivity" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"/>
     <activity android:name=".SettingsActivity"/>
     <activity android:name=".WelcomeActivity"/>
-    <activity android:name=".ZoomActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"/>
+    <activity android:name=".ZoomActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"/>
     <receiver android:name=".Reminders" android:exported="false">
       <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
     </receiver>

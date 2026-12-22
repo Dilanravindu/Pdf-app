@@ -37,7 +37,7 @@ final class HideView extends PageView {
         for (Box b : boxes) {
             RectF r = seen(b.r);
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(b.on ? Ui.INK : 0x66FFD43B);
+            paint.setColor(b.on ? Ui.BLACK : 0x66FFD43B);
             c.drawRect(r, paint);
             if (!b.on) {
                 paint.setStyle(Paint.Style.STROKE);

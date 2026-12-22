@@ -1,3 +1,3 @@
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="20dp" android:insetRight="20dp" android:insetTop="20dp" android:insetBottom="20dp">
-  <shape><solid android:color="#FFFFFF"/><corners android:radius="22dp"/></shape>
+  <shape><solid android:color="@color/card"/><corners android:radius="22dp"/></shape>
 </inset>

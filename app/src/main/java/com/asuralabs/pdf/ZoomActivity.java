@@ -40,10 +40,10 @@ public class ZoomActivity extends Base {
         LinearLayout top = Ui.row(this);
         top.setPadding(dp(8), dp(8), dp(16), 0);
         ImageView back = Ui.iconButton(this, R.drawable.ic_back, getString(R.string.back), 0xCC2B3834, v -> finish());
-        back.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.WHITE));
+        back.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.ON));
         top.addView(back);
         top.addView(new View(this), Ui.share(1));
-        count = Ui.text(this, "", 14, 600, Ui.WHITE);
+        count = Ui.text(this, "", 14, 600, Ui.ON);
         count.setPadding(dp(13), dp(8), dp(13), dp(8));
         count.setBackground(Ui.box(this, 0xCC2B3834, 11));
         top.addView(count);

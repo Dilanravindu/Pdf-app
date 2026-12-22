@@ -42,6 +42,15 @@ final class Doc {
 
     LocalDate day() { return Instant.ofEpochMilli(created).atZone(ZoneId.systemDefault()).toLocalDate(); }
 
+    /** Name and text in small letters, kept in memory for the search. */
+    private volatile String haystack;
+
+    boolean contains(String q) {
+        String h = haystack;
+        if (h == null) haystack = h = text().toLowerCase(java.util.Locale.ROOT);
+        return name.toLowerCase(java.util.Locale.ROOT).contains(q) || h.contains(q);
+    }
+
     boolean isRead(String page) { return textFile(page).exists(); }
 
     boolean allRead() {
@@ -74,6 +83,7 @@ final class Doc {
     private static float f(JSONArray a, int i) throws JSONException { return (float) a.getDouble(i) / 10000f; }
 
     void saveRows(String page, List<Row> rows) throws IOException, JSONException {
+        haystack = null;
         JSONArray a = new JSONArray();
         for (Row r : rows) {
             JSONArray w = new JSONArray();
@@ -133,6 +143,8 @@ final class Doc {
         if (l.sender != null) name = word.isEmpty() ? l.sender : l.sender + ", " + word;
         else if (!word.isEmpty()) name = word + ", " + name.replaceAll("^\\D*(?=\\d)", "");
     }
+
+    void changed() { brief = null; haystack = null; }
 
     JSONObject meta() throws JSONException {
         return new JSONObject().put("name", name).put("created", created).put("pages", new JSONArray(copy())).put("date", ownDate).put("auto", auto).put("brief", brief);

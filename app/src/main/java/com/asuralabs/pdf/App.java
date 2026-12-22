@@ -20,6 +20,8 @@ public class App extends Application implements Application.ActivityLifecycleCal
     static final ExecutorService POOL = Executors.newFixedThreadPool(3);
     /** Text recognition runs one page at a time, so memory stays low. */
     static final ExecutorService READER = Executors.newSingleThreadExecutor();
+    /** Turns page pictures into JPEG files while the next page is being drawn. */
+    static final ExecutorService ENCODER = Executors.newFixedThreadPool(2);
     static final Handler UI = new Handler(Looper.getMainLooper());
     static final long LOCK_AFTER = 60_000;
     static App me;
@@ -36,9 +38,14 @@ public class App extends Application implements Application.ActivityLifecycleCal
         return prefs(c).getString("lang", def);
     }
 
+    /** Language and look together; a screen that was built with another value has to be built again. */
+    static String style(Context c) { return lang(c) + prefs(c).getString("look", "phone"); }
+
     static Context localized(Context c) {
         Configuration cfg = new Configuration(c.getResources().getConfiguration());
         cfg.setLocale(new Locale(lang(c)));
+        String look = prefs(c).getString("look", "phone");
+        if (!look.equals("phone")) cfg.uiMode = (cfg.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | (look.equals("dark") ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
         return c.createConfigurationContext(cfg);
     }
 

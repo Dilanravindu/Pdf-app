@@ -70,10 +70,10 @@ public class DocActivity extends Base {
                 FrameLayout f = v == null ? new FrameLayout(DocActivity.this) : (FrameLayout) v;
                 if (v == null) {
                     ImageView im = new ImageView(DocActivity.this);
-                    im.setBackgroundColor(Ui.WHITE);
+                    im.setBackgroundColor(Ui.PAPER);
                     im.setScaleType(ImageView.ScaleType.FIT_XY);
                     f.addView(im);
-                    TextView n = Ui.text(DocActivity.this, "", 12, 600, Ui.WHITE);
+                    TextView n = Ui.text(DocActivity.this, "", 12, 600, Ui.ON);
                     n.setPadding(dp(9), dp(4), dp(9), dp(4));
                     n.setBackground(Ui.box(DocActivity.this, 0xB310201C, 9));
                     FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
@@ -100,11 +100,11 @@ public class DocActivity extends Base {
 
         LinearLayout bar = Ui.row(this);
         bar.setPadding(dp(16), dp(12), dp(16), dp(14));
-        bar.setBackgroundColor(Ui.WHITE);
+        bar.setBackgroundColor(Ui.CARD);
         LinearLayout.LayoutParams a = Ui.share(dp(76)), m = Ui.share(dp(76)), z = Ui.share(dp(76));
         a.weight = 1.3f;
         m.leftMargin = z.leftMargin = dp(10);
-        bar.addView(Ui.tile(this, R.drawable.ic_letter, getString(R.string.b_understand), Ui.GREEN, Ui.WHITE, true, v -> open(LetterActivity.class, doc)), a);
+        bar.addView(Ui.tile(this, R.drawable.ic_letter, getString(R.string.b_understand), Ui.GREEN, Ui.ON, true, v -> open(LetterActivity.class, doc)), a);
         bar.addView(Ui.tile(this, R.drawable.ic_sign, getString(R.string.b_sign), Ui.SOFT, Ui.INK, true, v -> open(SignActivity.class, doc)), m);
         bar.addView(Ui.tile(this, R.drawable.ic_send, getString(R.string.b_send), Ui.SOFT, Ui.INK, true, v -> send()), z);
         c.addView(bar);
@@ -117,7 +117,7 @@ public class DocActivity extends Base {
 
     @Override protected void onResume() {
         super.onResume();
-        if (doc == null || isFinishing()) return;
+        if (doc == null || isFinishing() || stale()) return;
         if (Store.get(this, doc.id) == null) { finish(); return; }
         pages = doc.copy();
         adapter.notifyDataSetChanged();
@@ -195,9 +195,9 @@ public class DocActivity extends Base {
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout c = Ui.col(this);
         c.setPadding(dp(20), dp(10), dp(20), dp(20));
-        c.setBackground(Ui.box(this, Ui.WHITE, 22));
+        c.setBackground(Ui.box(this, Ui.CARD, 22));
         View grip = new View(this);
-        grip.setBackground(Ui.box(this, 0xFFC9D3CE, 3));
+        grip.setBackground(Ui.box(this, Ui.EDGE, 3));
         LinearLayout.LayoutParams gp = Ui.lp(dp(38), dp(5), 0, 0, 0, dp(14));
         gp.gravity = Gravity.CENTER_HORIZONTAL;
         c.addView(grip, gp);
@@ -221,7 +221,7 @@ public class DocActivity extends Base {
                 int mine = ++turn[0];
                 for (int j = 0; j < 4; j++) {
                     chip[j].setBackground(Ui.tap(this, j == k ? Ui.INK : Ui.GROUND, 11));
-                    chip[j].setTextColor(j == k ? Ui.WHITE : Ui.INK);
+                    chip[j].setTextColor(j == k ? Ui.CARD : Ui.INK);
                     chip[j].setSelected(j == k);
                 }
                 ready = null;

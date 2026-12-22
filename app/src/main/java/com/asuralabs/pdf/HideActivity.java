@@ -48,7 +48,7 @@ public class HideActivity extends Base {
         c.addView(view, new LinearLayout.LayoutParams(-1, 0, 1.35f));
         LinearLayout p = Ui.col(this);
         p.setPadding(dp(20), dp(14), dp(20), dp(14));
-        p.setBackground(Ui.box(this, Ui.WHITE, 22));
+        p.setBackground(Ui.box(this, Ui.CARD, 22));
         found = Ui.col(this);
         ScrollView s = new ScrollView(this);
         s.addView(found);

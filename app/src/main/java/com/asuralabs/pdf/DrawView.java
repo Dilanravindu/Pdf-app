@@ -21,12 +21,12 @@ final class DrawView extends View {
 
     DrawView(Context c) {
         super(c);
-        setBackground(Ui.ring(c, Ui.WHITE, 12, 1, 0xFFB4C1BB));
+        setBackground(Ui.ring(c, Ui.PAPER, 12, 1, 0xFFB4C1BB));
         pen.setStyle(Paint.Style.STROKE);
         pen.setStrokeCap(Paint.Cap.ROUND);
         pen.setStrokeJoin(Paint.Join.ROUND);
         pen.setStrokeWidth(3.4f * c.getResources().getDisplayMetrics().density);
-        pen.setColor(Ui.INK);
+        pen.setColor(Ui.BLACK);
     }
 
     @SuppressLint("ClickableViewAccessibility")

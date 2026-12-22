@@ -380,4 +380,56 @@ public class PhoneTest {
         end(s);
         App.prefs(c).edit().putString("lang", "si").commit();
     }
+
+    @Test public void k_dark() throws Exception {
+        App.prefs(c).edit().putString("look", "dark").commit();
+        try {
+            Activity a = open(HomeActivity.class, null);
+            shot("20-dark-home");
+            end(a);
+            a = open(DocActivity.class, doc());
+            SystemClock.sleep(800);
+            shot("21-dark-document");
+            Base b = (Base) a;
+            ins.runOnMainSync(() -> b.ask(R.string.delete_q, R.string.delete_note, R.string.delete, () -> {}));
+            shot("22-dark-dialog");
+            ins.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+            end(a);
+            a = ins.startActivitySync(new Intent(c, DocActivity.class).putExtra("doc", doc().id).putExtra("do", HomeActivity.SIZE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            SystemClock.sleep(1200);
+            shot("23-dark-send");
+            end(a);
+            a = open(LetterActivity.class, doc());
+            SystemClock.sleep(1500);
+            shot("24-dark-letter");
+            end(a);
+            a = open(SignActivity.class, doc());
+            SystemClock.sleep(1500);
+            click(a, R.string.your_signs);
+            shot("25-dark-sign");
+            click(a, R.string.draw_new);
+            shot("26-dark-draw");
+            ins.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+            end(a);
+            a = open(HideActivity.class, doc());
+            SystemClock.sleep(2000);
+            shot("27-dark-hide");
+            end(a);
+            a = open(PagesActivity.class, doc());
+            shot("28-dark-pages");
+            end(a);
+            a = open(SettingsActivity.class, null);
+            shot("29-dark-settings");
+            end(a);
+            a = open(ReplyActivity.class, null);
+            click(a, R.string.r_cancel);
+            shot("30-dark-form");
+            end(a);
+            a = open(WelcomeActivity.class, null);
+            shot("31-dark-welcome");
+            end(a);
+        } finally {
+            App.prefs(c).edit().putString("look", "phone").commit();
+        }
+    }
 }

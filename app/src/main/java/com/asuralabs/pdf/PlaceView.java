@@ -55,10 +55,10 @@ final class PlaceView extends PageView {
             if (s != active) continue;
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(2 * d);
-            paint.setColor(Ui.GREEN);
+            paint.setColor(0xFF0B5A44);
             c.drawRect(r, paint);
             knob(c, r.right, r.bottom, Ui.YELLOW);
-            knob(c, r.left, r.top, Ui.WHITE);
+            knob(c, r.left, r.top, Ui.PAPER);
             paint.setStrokeWidth(2 * d);
             float k = 4 * d;
             c.drawLine(r.left - k, r.top - k, r.left + k, r.top + k, paint);
@@ -73,7 +73,7 @@ final class PlaceView extends PageView {
         paint.setColor(fill);
         c.drawCircle(x, y, 10 * d, paint);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(Ui.GREEN);
+        paint.setColor(0xFF0B5A44);
         c.drawCircle(x, y, 10 * d, paint);
     }
 

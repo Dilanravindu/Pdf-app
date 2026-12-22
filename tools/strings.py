@@ -172,6 +172,10 @@ f_make|Make the letter|ලිපිය හදන්න
 f_missing|Fill in your name and who gets the letter|ඔයාගේ නමයි, ලිපිය යන කෙනයි දාන්න
 r_note|A general letter, not legal advice. For court letters or large sums, ask an advice centre.|මේක සාමාන්‍ය ලිපියක්, නීති උපදෙසක් නෙවෙයි. උසාවි ලිපි හෝ ලොකු ගණන් නම් උපදෙස් මධ්‍යස්ථානයකින් අහන්න.
 s_language|Language of the app|App එකේ භාෂාව
+s_look|Look|පෙනුම
+look_phone|Like phone|Phone එකේ විදිහට
+look_light|Light|Light
+look_dark|Dark|Dark
 s_target|Translate letters into|ලිපි පරිවර්තනය කරන භාෂාව
 s_lock|Lock with fingerprint or PIN|Fingerprint හෝ PIN එකෙන් lock කරන්න
 s_lock_need|Set a screen lock on your phone first|මුලින්ම phone එකට screen lock එකක් දාන්න

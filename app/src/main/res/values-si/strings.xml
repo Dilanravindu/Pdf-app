@@ -170,6 +170,10 @@
   <string name="f_missing">ඔයාගේ නමයි, ලිපිය යන කෙනයි දාන්න</string>
   <string name="r_note">මේක සාමාන්‍ය ලිපියක්, නීති උපදෙසක් නෙවෙයි. උසාවි ලිපි හෝ ලොකු ගණන් නම් උපදෙස් මධ්‍යස්ථානයකින් අහන්න.</string>
   <string name="s_language">App එකේ භාෂාව</string>
+  <string name="s_look">පෙනුම</string>
+  <string name="look_phone">Phone එකේ විදිහට</string>
+  <string name="look_light">Light</string>
+  <string name="look_dark">Dark</string>
   <string name="s_target">ලිපි පරිවර්තනය කරන භාෂාව</string>
   <string name="s_lock">Fingerprint හෝ PIN එකෙන් lock කරන්න</string>
   <string name="s_lock_need">මුලින්ම phone එකට screen lock එකක් දාන්න</string>

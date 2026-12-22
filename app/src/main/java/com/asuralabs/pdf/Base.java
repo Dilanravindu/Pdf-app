@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
@@ -26,11 +27,15 @@ abstract class Base extends Activity {
     protected FrameLayout root;
     private AlertDialog busy;
     private boolean asking;
+    private String style;
+    private TextView busyText;
 
     @Override protected void attachBaseContext(Context c) { super.attachBaseContext(App.localized(c)); }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        style = App.style(this);
+        Ui.night((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
         root = new FrameLayout(this);
         root.setBackgroundColor(Ui.GROUND);
         root.setOnApplyWindowInsetsListener((v, in) -> {
@@ -46,11 +51,15 @@ abstract class Base extends Activity {
         if (locked()) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
 
+    /** Language or look were changed on another screen. */
+    boolean stale() { return !style.equals(App.style(this)); }
+
     boolean locked() { return App.prefs(this).getBoolean("lock", false); }
 
     @SuppressWarnings("deprecation")
     @Override protected void onResume() {
         super.onResume();
+        if (stale()) { recreate(); return; }
         if (!locked()) App.unlocked = true;
         root.setVisibility(App.unlocked ? View.VISIBLE : View.INVISIBLE);
         if (App.unlocked || asking) return;
@@ -127,8 +136,14 @@ abstract class Base extends Activity {
         LinearLayout l = Ui.row(this);
         l.setPadding(dp(22), dp(20), dp(22), dp(20));
         l.addView(new android.widget.ProgressBar(this), Ui.lp(dp(34), dp(34), 0, 0, dp(16), 0));
-        l.addView(Ui.text(this, getString(text), 16, 600, Ui.INK), Ui.share(-2));
+        busyText = Ui.text(this, getString(text), 16, 600, Ui.INK);
+        l.addView(busyText, Ui.share(-2));
         busy = new AlertDialog.Builder(this).setView(l).setCancelable(false).show();
+    }
+
+    /** Shows how far a long job is. Call from any thread. */
+    void step(int text, int done, int all) {
+        if (all > 1) App.UI.post(() -> { if (busy != null) busyText.setText(getString(text) + " " + done + " / " + all); });
     }
 
     void idle() {

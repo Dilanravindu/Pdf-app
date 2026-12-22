@@ -23,15 +23,19 @@ final class Reader {
     static void ensure(Doc d, Base.Done<Boolean> done) {
         App.READER.execute(() -> {
             boolean ok = true;
+            int fresh = 0;
+            long t = android.os.SystemClock.elapsedRealtime();
             for (String p : d.copy()) {
                 if (d.isRead(p) || !d.image(p).exists()) continue;
                 try {
                     page(d, p);
+                    fresh++;
                 } catch (Exception | OutOfMemoryError e) {
                     android.util.Log.w("Paperklar", "read page", e);
                     ok = false;
                 }
             }
+            if (fresh > 0) android.util.Log.i("Paperklar", "read " + fresh + " pages in " + (android.os.SystemClock.elapsedRealtime() - t) + " ms");
             if (ok && d.brief == null && Store.get(App.me, d.id) != null) {
                 try {
                     d.describe();
@@ -43,6 +47,18 @@ final class Reader {
             boolean all = ok;
             App.UI.post(() -> done.run(all));
         });
+    }
+
+    /** Loads the recogniser while the pages are still being opened. Runs on the reader thread. */
+    static void warm() {
+        if (engine != null) return;
+        try {
+            engine = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+            Bitmap b = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
+            Tasks.await(engine.process(InputImage.fromBitmap(b, 0)));
+        } catch (Exception e) {
+            android.util.Log.w("Paperklar", "warm", e);
+        }
     }
 
     static void page(Doc d, String p) throws Exception {

@@ -29,7 +29,7 @@ public class SettingsActivity extends Base {
             String code = l[i][0];
             LinearLayout.LayoutParams p = Ui.share(-2);
             if (i > 0) p.leftMargin = dp(9);
-            langs.addView(Ui.button(this, 0, l[i][1], App.lang(this).equals(code) ? Ui.INK : Ui.WHITE, v -> {
+            langs.addView(Ui.button(this, 0, l[i][1], App.lang(this).equals(code) ? Ui.INK : Ui.CARD, v -> {
                 App.prefs(this).edit().putString("lang", code).commit();
                 ((App) getApplication()).channel();
                 DeadlineWidget.refresh(this);
@@ -37,6 +37,24 @@ public class SettingsActivity extends Base {
             }), p);
         }
         in.addView(langs, Ui.wide(this, 8));
+
+        in.addView(Ui.text(this, getString(R.string.s_look), 16, 700, Ui.INK), Ui.wide(this, 22));
+        LinearLayout looks = new LinearLayout(this);
+        String[] look = {"phone", "light", "dark"};
+        int[] name = {R.string.look_phone, R.string.look_light, R.string.look_dark};
+        String now = App.prefs(this).getString("look", "phone");
+        for (int i = 0; i < 3; i++) {
+            String code = look[i];
+            LinearLayout.LayoutParams p = Ui.share(-1);
+            if (i > 0) p.leftMargin = dp(9);
+            LinearLayout k = Ui.button(this, 0, getString(name[i]), now.equals(code) ? Ui.INK : Ui.CARD, v -> {
+                App.prefs(this).edit().putString("look", code).commit();
+                recreate();
+            });
+            k.setSelected(now.equals(code));
+            looks.addView(k, p);
+        }
+        in.addView(looks, Ui.wide(this, 8));
 
         in.addView(row(getString(R.string.s_target), Translate.name(this, Translate.target(this)), v -> target()), Ui.wide(this, 18));
 
@@ -46,7 +64,7 @@ public class SettingsActivity extends Base {
         lock.setTextColor(Ui.INK);
         lock.setTypeface(Ui.face(this, 600));
         lock.setPadding(dp(16), dp(14), dp(16), dp(14));
-        lock.setBackground(Ui.box(this, Ui.WHITE, 14));
+        lock.setBackground(Ui.box(this, Ui.CARD, 14));
         lock.setChecked(locked());
         lock.setOnCheckedChangeListener((v, on) -> {
             if (on && !getSystemService(KeyguardManager.class).isDeviceSecure()) { say(R.string.s_lock_need); lock.setChecked(false); return; }
@@ -78,7 +96,7 @@ public class SettingsActivity extends Base {
     private View row(String title, String note, View.OnClickListener l) {
         LinearLayout r = Ui.col(this);
         r.setPadding(dp(16), dp(14), dp(16), dp(14));
-        r.setBackground(Ui.tap(this, Ui.WHITE, 14));
+        r.setBackground(Ui.tap(this, Ui.CARD, 14));
         r.addView(Ui.text(this, title, 16, 600, Ui.INK));
         if (!note.isEmpty()) {
             TextView t = Ui.text(this, note, 14, 400, Ui.GRAY);

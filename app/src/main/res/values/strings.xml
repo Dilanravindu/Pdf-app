@@ -170,6 +170,10 @@
   <string name="f_missing">Fill in your name and who gets the letter</string>
   <string name="r_note">A general letter, not legal advice. For court letters or large sums, ask an advice centre.</string>
   <string name="s_language">Language of the app</string>
+  <string name="s_look">Look</string>
+  <string name="look_phone">Like phone</string>
+  <string name="look_light">Light</string>
+  <string name="look_dark">Dark</string>
   <string name="s_target">Translate letters into</string>
   <string name="s_lock">Lock with fingerprint or PIN</string>
   <string name="s_lock_need">Set a screen lock on your phone first</string>

@@ -18,6 +18,9 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
+import java.util.concurrent.Semaphore;
 
 /** All documents of the app, newest first. Kept in the app's private folder. */
 final class Store {
@@ -73,7 +76,7 @@ final class Store {
     /** Pages changed: the PDF this came from and the saved translations no longer match. */
     static void changed(Context c, Doc d) throws IOException, JSONException {
         d.original().delete();
-        d.brief = null;
+        d.changed();
         File[] f = d.dir.listFiles((x, n) -> n.startsWith("tr-"));
         if (f != null) for (File x : f) x.delete();
         save(c, d);
@@ -92,8 +95,18 @@ final class Store {
         b.recycle();
     }
 
-    static void addPdf(Context c, Doc d, Uri u) throws IOException {
+    interface Progress { void at(int done, int all); }
+
+    static void addPdf(Context c, Doc d, Uri u) throws IOException { addPdf(c, d, u, (n, all) -> {}); }
+
+    /** Draws every page to a picture. Two helpers write the files, so drawing does not have to wait. */
+    static void addPdf(Context c, Doc d, Uri u, Progress progress) throws IOException {
         File tmp = File.createTempFile("import", ".pdf", c.getCacheDir());
+        List<Future<?>> jobs = new ArrayList<>();
+        List<String> ids = new ArrayList<>();
+        // At most three large pictures are in memory at once.
+        Semaphore room = new Semaphore(3);
+        long t = android.os.SystemClock.elapsedRealtime();
         try {
             try (InputStream in = c.getContentResolver().openInputStream(u); OutputStream out = new FileOutputStream(tmp)) {
                 if (in == null) throw new IOException("empty");
@@ -101,18 +114,34 @@ final class Store {
             }
             boolean first = d.pages.isEmpty();
             try (ParcelFileDescriptor fd = ParcelFileDescriptor.open(tmp, ParcelFileDescriptor.MODE_READ_ONLY); PdfRenderer r = new PdfRenderer(fd)) {
-                if (r.getPageCount() == 0) throw new IOException("no pages");
-                for (int i = 0; i < r.getPageCount(); i++) try (PdfRenderer.Page p = r.openPage(i)) {
-                    float s = MAX_SIDE / (float) Math.max(p.getWidth(), p.getHeight());
-                    Bitmap b = Bitmap.createBitmap(Math.max(1, Math.round(p.getWidth() * s)), Math.max(1, Math.round(p.getHeight() * s)), Bitmap.Config.ARGB_8888);
-                    new Canvas(b).drawColor(Color.WHITE);
-                    p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
-                    addPage(d, b);
-                    b.recycle();
+                int all = r.getPageCount();
+                if (all == 0) throw new IOException("no pages");
+                for (int i = 0; i < all; i++) {
+                    room.acquireUninterruptibly();
+                    Bitmap b;
+                    try (PdfRenderer.Page p = r.openPage(i)) {
+                        float s = MAX_SIDE / (float) Math.max(p.getWidth(), p.getHeight());
+                        b = Bitmap.createBitmap(Math.max(1, Math.round(p.getWidth() * s)), Math.max(1, Math.round(p.getHeight() * s)), Bitmap.Config.ARGB_8888);
+                        new Canvas(b).drawColor(Color.WHITE);
+                        p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
+                    }
+                    String id = Doc.newPage();
+                    ids.add(id);
+                    jobs.add(App.ENCODER.submit(() -> {
+                        try { Img.save(b, d.image(id), 86); } finally { b.recycle(); room.release(); }
+                        return null;
+                    }));
+                    progress.at(i + 1, all);
                 }
             }
-            if (first) try (InputStream in = new java.io.FileInputStream(tmp); OutputStream out = new FileOutputStream(d.original())) { Img.copy(in, out); }
+            for (Future<?> j : jobs) j.get();
+            synchronized (d) { d.pages.addAll(ids); }
+            android.util.Log.i("Paperklar", "opened " + ids.size() + " pages in " + (android.os.SystemClock.elapsedRealtime() - t) + " ms");
+            if (first && !tmp.renameTo(d.original())) Img.copyFile(tmp, d.original());
+        } catch (ExecutionException | InterruptedException e) {
+            throw new IOException(e);
         } finally {
+            for (Future<?> j : jobs) try { j.get(); } catch (ExecutionException | InterruptedException ignored) { }
             tmp.delete();
         }
     }

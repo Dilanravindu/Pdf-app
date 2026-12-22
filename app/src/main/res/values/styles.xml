@@ -1,7 +1,4 @@
 <resources>
-  <color name="ground">#F1F4F2</color>
-  <color name="ink">#10201C</color>
-  <color name="green">#0B5A44</color>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@color/ground</item>
     <item name="android:statusBarColor">@color/ground</item>
