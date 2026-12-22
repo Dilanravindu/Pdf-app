@@ -1,0 +1,52 @@
+TITLE
+Paperklar: Briefe & PDF Scan
+
+SHORT DESCRIPTION
+Deutschen Brief scannen: was es ist, wie viel und bis wann zu zahlen ist.
+
+FULL DESCRIPTION
+Du hast einen Brief bekommen und weißt nicht genau, was er will? Scanne ihn. Paperklar zeigt, was für ein Brief es ist, den Betrag, den letzten Tag und die Stelle im Brief, an der das steht.
+
+Die App ist auf Englisch und Singhalesisch. Sie ist für Menschen gemacht, die Deutsch noch lernen.
+
+VERSTEHEN
+- Erkennt 18 Arten von Briefen, zum Beispiel Mahnungen, Rechnungen, Steuerbriefe, Bußgelder, Nebenkostenabrechnungen und Termine
+- Zeigt Betrag und letzten Tag und markiert beides im Brief
+- Sagt in einfachen Worten, was zu tun ist
+- Erinnert dich 1, 3 oder 7 Tage vorher
+- Übersetzt den ganzen Brief in 20 Sprachen
+
+UNTERSCHREIBEN
+- Unterschrift einmal zeichnen und immer wieder verwenden
+- Datum oder ein paar Worte ergänzen
+
+SENDEN
+- Als PDF per WhatsApp, E-Mail oder mit einer anderen App teilen
+- Datei für Online-Formulare auf unter 5, 2 oder 1 MB verkleinern
+
+WEITERE WERKZEUGE
+- Text aus Scans und PDFs lesen und kopieren
+- PDFs zusammenfügen; Seiten sortieren, drehen, trennen und löschen
+- Bankkonto, Adresse und Telefonnummer schwärzen, bevor du eine Seite teilst
+- Fotos als PDF, beide Seiten eines Ausweises auf einer Seite
+- Allgemeine Antwortbriefe auf Deutsch: kündigen, widersprechen, Aufschub erbitten, neue Adresse
+- QR-Code für Banking-Apps, die GiroCode lesen
+- App-Sperre, Sicherungsdatei, Widget, dunkles Design
+
+PRIVAT
+Deine Dokumente werden auf deinem Handy gelesen und übersetzt. Es gibt kein Konto und keine Werbung, und die App lädt deine Dokumente nicht hoch. Das Internet wird gebraucht, um den Scanner und die Übersetzungssprache herunterzuladen.
+
+BITTE BEACHTEN
+Die App kann sich verlesen. Prüfe immer den Originalbrief, bevor du zahlst oder antwortest. Paperklar gibt keine Rechts-, Steuer- oder Finanzberatung. Eine Unterschrift aus der App ist ein Bild und ersetzt keine Unterschrift auf Papier, wo das Gesetz eine verlangt.
+
+Paperklar ist keine App einer Behörde und vertritt keine Behörde. Offizielle Informationen:
+Steuer: https://www.bundesfinanzministerium.de
+Arbeit und Leistungen: https://www.arbeitsagentur.de
+Aufenthalt: https://www.bamf.de
+Rundfunkbeitrag: https://www.rundfunkbeitrag.de
+Gesetze: https://www.gesetze-im-internet.de
+
+Übersetzungen mit Google Translate: https://cloud.google.com/translate
+
+Datenschutz: https://dilanravindu.github.io/paperklar/privacy.html
+Bedingungen: https://dilanravindu.github.io/paperklar/terms.html

@@ -1,0 +1,50 @@
+TITLE
+Paperklar: ලිපි සහ PDF Scan
+
+SHORT DESCRIPTION
+ජර්මන් ලිපියක් scan කරන්න. මොකක්ද, කීයද, කවදා වෙනකම්ද කියලා බලන්න.
+
+FULL DESCRIPTION
+ජර්මන් ලිපියක් ඇවිත්, ඒකේ මොනවද ඕන කියලා තේරෙන්නේ නැද්ද? Scan කරන්න. මොන වගේ ලිපියක්ද, ගාණ කීයද, අන්තිම දවස කවදද, ලිපියේ ඒක තියෙන්නේ කොතනද කියලා Paperklar පෙන්නනවා.
+
+තේරුම් ගන්න
+- ලිපි වර්ග 18ක් අඳුරගන්නවා: Mahnung, Rechnung, tax ලිපි, දඩ, Nebenkosten, appointments වගේ
+- ගාණයි අන්තිම දවසයි පෙන්නලා, ලිපියේ ඒ තැන සලකුණු කරනවා
+- මොකද කරන්න ඕන කියලා සරලව කියනවා
+- දවස් 1, 3, 7 කට කලින් මතක් කරනවා
+- මුළු ලිපියම භාෂා 20කට පරිවර්තනය කරනවා (සිංහල නෑ, English තියෙනවා)
+
+අත්සන් කරන්න
+- අත්සන එක පාරක් ඇඳලා, ආපහු ආපහු පාවිච්චි කරන්න
+- දවස හෝ වචන ටිකක් එකතු කරන්න
+
+යවන්න
+- PDF එකක් විදිහට WhatsApp, email, වෙන apps වලින් යවන්න
+- Online forms වලට 5, 2, 1 MB ට අඩු කරන්න
+
+තව මෙවලම්
+- Scan සහ PDF වල අකුරු කියවලා copy කරන්න
+- PDF එකතු කරන්න; පිටු පිළිවෙළට හදන්න, කරකවන්න, වෙන් කරන්න, මකන්න
+- යවන්න කලින් බැංකු ගිණුම, ලිපිනය, phone නම්බර් එක හංගන්න
+- Photos වලින් PDF, ID card එකේ දෙපැත්තම එක පිටුවකට
+- ජර්මන් උත්තර ලිපි: contract නවත්තන්න, විරුද්ධ වෙන්න, කල් ඉල්ලන්න, අලුත් ලිපිනය
+- GiroCode කියවන bank apps වලට QR එකක්
+- App lock, backup file, widget, dark mode
+
+පෞද්ගලිකයි
+ලියවිලි කියවන්නෙයි පරිවර්තනය කරන්නෙයි ඔයාගේ phone එකේමයි. Account නෑ, ads නෑ, app එක ලියවිලි upload කරන්නේ නෑ. Internet ඕන වෙන්නේ scanner එකයි පරිවර්තන භාෂාවයි download කරන්න.
+
+මතක තියාගන්න
+App එකට වැරදෙන්න පුළුවන්. ගෙවන්න හෝ උත්තර දෙන්න කලින් මුල් ලිපිය බලන්න. මේක නීති, tax හෝ මුදල් උපදෙසක් නෙවෙයි. App එකෙන් දාන අත්සන පින්තූරයක් විතරයි. නීතියෙන් කොළේ අත්සන් කරන්න ඕන තැන් වලට මදි.
+
+Paperklar රජයේ app එකක් නෙවෙයි, කිසිම රජයේ ආයතනයක් නියෝජනය කරන්නේ නෑ. නිල තොරතුරු:
+Tax: https://www.bundesfinanzministerium.de
+රස්සා සහ ආධාර: https://www.arbeitsagentur.de
+පදිංචිය: https://www.bamf.de
+TV සහ radio ගාස්තුව: https://www.rundfunkbeitrag.de
+නීති: https://www.gesetze-im-internet.de
+
+පරිවර්තන Google Translate වලින්: https://cloud.google.com/translate
+
+Privacy policy: https://dilanravindu.github.io/paperklar/privacy.html
+කොන්දේසි: https://dilanravindu.github.io/paperklar/terms.html

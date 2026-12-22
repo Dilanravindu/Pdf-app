@@ -11,6 +11,8 @@
 
 **APK:** Releases > latest > Paperklar.apk
 
+**Play Store:** `store/PLAY-STORE.md`. Website: https://dilanravindu.github.io/paperklar/
+
 `tools/strings.py` එකෙන් සිංහල සහ English texts හැදෙනවා, `tools/icons.py` එකෙන් icons. Emulator test එකේ screenshots `ci-log` branch එකේ.
 
 Font: Hanken Grotesk (SIL Open Font License, `app/src/main/assets/hanken-OFL.txt`).
