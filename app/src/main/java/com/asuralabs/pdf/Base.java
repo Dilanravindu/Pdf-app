@@ -73,6 +73,13 @@ abstract class Base extends Activity {
 
     void result(int req, int res, Intent d) {}
 
+    /** Colour behind the screen, also behind the clock and the battery. */
+    @SuppressWarnings("deprecation")
+    void ground(int color) {
+        root.setBackgroundColor(color);
+        getWindow().setStatusBarColor(color);
+    }
+
     int dp(float v) { return Ui.dp(this, v); }
 
     void say(int text) { Toast.makeText(this, text, Toast.LENGTH_LONG).show(); }

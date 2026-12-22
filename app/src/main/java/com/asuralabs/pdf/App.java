@@ -22,6 +22,7 @@ public class App extends Application implements Application.ActivityLifecycleCal
     static final ExecutorService READER = Executors.newSingleThreadExecutor();
     static final Handler UI = new Handler(Looper.getMainLooper());
     static final long LOCK_AFTER = 60_000;
+    static App me;
     static boolean unlocked;
     private static int started;
     private static long leftAt;
@@ -43,6 +44,7 @@ public class App extends Application implements Application.ActivityLifecycleCal
 
     @Override public void onCreate() {
         super.onCreate();
+        me = this;
         registerActivityLifecycleCallbacks(this);
         channel();
         POOL.execute(() -> Img.clearDir(new java.io.File(getCacheDir(), "share")));

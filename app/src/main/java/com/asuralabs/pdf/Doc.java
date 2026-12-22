@@ -23,6 +23,10 @@ final class Doc {
     final File dir;
     String name;
     long created;
+    /** The name was made by the app, so it may be replaced by a better one after reading. */
+    boolean auto;
+    /** Short line for lists, such as "Mahnung, €84.20". Null: not worked out yet. */
+    String brief;
     /** A last day the person set by hand; it wins over the one that was read. */
     String ownDate;
     /** Page ids in order. Files are <id>.jpg and <id>.json. */
@@ -114,8 +118,24 @@ final class Doc {
         return l;
     }
 
+    /** Works out the short line and, for scans, a name people recognise: who wrote and what it is. */
+    void describe() {
+        Letter l = letter();
+        boolean pay;
+        switch (l.type) {
+            case COURT_ORDER: case COLLECTION: case REMINDER: case FINE: case TAX: case UTILITY: case BROADCAST: case INVOICE: case UNIVERSITY: pay = true; break;
+            default: pay = false;
+        }
+        String word = l.typeWord == null ? "" : l.typeWord;
+        brief = word + (pay && l.amount != null ? ", " + Dates.money(l.amount) : "");
+        if (!auto) return;
+        auto = false;
+        if (l.sender != null) name = word.isEmpty() ? l.sender : l.sender + ", " + word;
+        else if (!word.isEmpty()) name = word + ", " + name.replaceAll("^\\D*(?=\\d)", "");
+    }
+
     JSONObject meta() throws JSONException {
-        return new JSONObject().put("name", name).put("created", created).put("pages", new JSONArray(copy())).put("date", ownDate);
+        return new JSONObject().put("name", name).put("created", created).put("pages", new JSONArray(copy())).put("date", ownDate).put("auto", auto).put("brief", brief);
     }
 
     static Doc read(File dir) {
@@ -125,6 +145,8 @@ final class Doc {
             d.name = o.getString("name");
             d.created = o.getLong("created");
             d.ownDate = o.has("date") ? o.getString("date") : null;
+            d.auto = o.optBoolean("auto");
+            d.brief = o.has("brief") ? o.getString("brief") : null;
             JSONArray a = o.getJSONArray("pages");
             for (int i = 0; i < a.length(); i++) if (d.image(a.getString(i)).exists()) d.pages.add(a.getString(i));
             return d.pages.isEmpty() ? null : d;

@@ -18,7 +18,7 @@ nothing_found|Nothing found|මුකුත් හම්බුණේ නෑ
 t_letter|Read a letter|ලිපිය කියවන්න
 t_sign|Sign|අත්සන් කරන්න
 t_hide|Hide info|විස්තර හංගන්න
-t_size|Fit to size|Size එක අඩු කරන්න
+t_size|Fit to size|Size අඩු කරන්න
 t_merge|Merge|එකතු කරන්න
 t_photo|Photo to PDF|Photo එක PDF
 t_reply|Reply letters|උත්තර ලිපි
@@ -226,6 +226,20 @@ y_CONTRACT|Contract|Contract එකක්
 d_CONTRACT|Read how long it lasts and how to end it before you sign.|අත්සන් කරන්න කලින්, කොච්චර කල්ද, නවත්තන්නේ කොහොමද කියලා බලන්න.
 y_UNKNOWN|A letter|ලිපියක්
 d_UNKNOWN|The app does not know this kind of letter. Open the translation to see what it says.|මේ වර්ගයේ ලිපි app එක දන්නේ නෑ. පරිවර්තනය බලන්න.
+law_short|Only a picture of your signature. When is that not enough?|මේක අත්සනේ පින්තූරයක් විතරයි. මදි වෙන්නේ කවදද?
+law_title|About this signature|මේ අත්සන ගැන
+w_title|German letters, made clear|ජර්මන් ලිපි, තේරෙන විදිහට
+w_1|Scan a letter|ලිපියක් scan කරන්න
+w_1d|Or open a PDF from WhatsApp or email.|නැත්නම් WhatsApp, email වලින් ආපු PDF එකක් අරින්න.
+w_2|See what it wants|මොනවද ඕන කියලා බලන්න
+w_2d|What it is, how much, and until when.|මොන ලිපියක්ද, කීයද, කවදා වෙනකම්ද.
+w_3|Sign and send|අත්සන් කරලා යවන්න
+w_3d|As a PDF, small enough for any form.|PDF එකක් විදිහට, ඕන size එකකට.
+w_go|Start|පටන් ගන්න
+w_free|Free. No account, no ads.|Free. Account නෑ, ads නෑ.
+zoom_help|Pinch to zoom|ඇඟිලි දෙකෙන් ලොකු කරන්න
+page_of|Page %1$d of %2$d|පිටු %2$d න් %1$d
+no_docs_title|No documents yet|තාම ලියවිලි නෑ
 widget_empty|No deadlines|අන්තිම දවස් නෑ
 '''
 root = os.path.join(os.path.dirname(__file__), '..', 'app', 'src', 'main', 'res')

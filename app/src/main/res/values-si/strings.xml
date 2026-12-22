@@ -16,7 +16,7 @@
   <string name="t_letter">ලිපිය කියවන්න</string>
   <string name="t_sign">අත්සන් කරන්න</string>
   <string name="t_hide">විස්තර හංගන්න</string>
-  <string name="t_size">Size එක අඩු කරන්න</string>
+  <string name="t_size">Size අඩු කරන්න</string>
   <string name="t_merge">එකතු කරන්න</string>
   <string name="t_photo">Photo එක PDF</string>
   <string name="t_reply">උත්තර ලිපි</string>
@@ -224,5 +224,19 @@
   <string name="d_CONTRACT">අත්සන් කරන්න කලින්, කොච්චර කල්ද, නවත්තන්නේ කොහොමද කියලා බලන්න.</string>
   <string name="y_UNKNOWN">ලිපියක්</string>
   <string name="d_UNKNOWN">මේ වර්ගයේ ලිපි app එක දන්නේ නෑ. පරිවර්තනය බලන්න.</string>
+  <string name="law_short">මේක අත්සනේ පින්තූරයක් විතරයි. මදි වෙන්නේ කවදද?</string>
+  <string name="law_title">මේ අත්සන ගැන</string>
+  <string name="w_title">ජර්මන් ලිපි, තේරෙන විදිහට</string>
+  <string name="w_1">ලිපියක් scan කරන්න</string>
+  <string name="w_1d">නැත්නම් WhatsApp, email වලින් ආපු PDF එකක් අරින්න.</string>
+  <string name="w_2">මොනවද ඕන කියලා බලන්න</string>
+  <string name="w_2d">මොන ලිපියක්ද, කීයද, කවදා වෙනකම්ද.</string>
+  <string name="w_3">අත්සන් කරලා යවන්න</string>
+  <string name="w_3d">PDF එකක් විදිහට, ඕන size එකකට.</string>
+  <string name="w_go">පටන් ගන්න</string>
+  <string name="w_free">Free. Account නෑ, ads නෑ.</string>
+  <string name="zoom_help">ඇඟිලි දෙකෙන් ලොකු කරන්න</string>
+  <string name="page_of">පිටු %2$d න් %1$d</string>
+  <string name="no_docs_title">තාම ලියවිලි නෑ</string>
   <string name="widget_empty">අන්තිම දවස් නෑ</string>
 </resources>

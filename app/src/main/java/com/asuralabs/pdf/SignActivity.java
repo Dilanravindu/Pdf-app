@@ -44,7 +44,7 @@ public class SignActivity extends Base {
         if (doc == null) return;
         pages = doc.copy();
         for (String ignored : pages) stamps.add(new ArrayList<>());
-        root.setBackgroundColor(Ui.SOFT);
+        ground(Ui.SOFT);
         LinearLayout c = Ui.col(this);
         LinearLayout h = header("");
         prev = Ui.iconButton(this, R.drawable.ic_left, getString(R.string.prev_page), 0, v -> page(at - 1));
@@ -71,9 +71,13 @@ public class SignActivity extends Base {
         p.addView(hs, Ui.wide(this, 6));
         TextView help = Ui.text(this, getString(R.string.sign_help), 13, 400, Ui.GRAY);
         p.addView(help, Ui.wide(this, 9));
-        p.addView(Ui.text(this, getString(R.string.sign_law), 12, 400, Ui.GRAY), Ui.wide(this, 4));
+        TextView law = Ui.text(this, getString(R.string.law_short), 13, 600, Ui.GREEN);
+        law.setPadding(0, dp(8), 0, dp(6));
+        law.setAccessibilityDelegate(Ui.asButton());
+        law.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(R.string.law_title).setMessage(R.string.sign_law).setPositiveButton(R.string.ok, null).show());
+        p.addView(law);
         done = Ui.button(this, 0, getString(R.string.done), Ui.GREEN, v -> finishSign());
-        p.addView(done, Ui.wide(this, 12));
+        p.addView(done, Ui.wide(this, 6));
         c.addView(p);
         root.addView(c, Ui.full());
         inkButtons();

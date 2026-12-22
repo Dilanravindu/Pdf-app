@@ -73,6 +73,12 @@ public class DocActivity extends Base {
                     im.setBackgroundColor(Ui.WHITE);
                     im.setScaleType(ImageView.ScaleType.FIT_XY);
                     f.addView(im);
+                    TextView n = Ui.text(DocActivity.this, "", 12, 600, Ui.WHITE);
+                    n.setPadding(dp(9), dp(4), dp(9), dp(4));
+                    n.setBackground(Ui.box(DocActivity.this, 0xB310201C, 9));
+                    FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
+                    q.setMargins(0, 0, dp(10), dp(10));
+                    f.addView(n, q);
                     f.setPadding(0, 0, 0, dp(12));
                 }
                 File img = doc.image(pages.get(i));
@@ -80,12 +86,16 @@ public class DocActivity extends Base {
                 int w = p.getWidth() - p.getPaddingLeft() - p.getPaddingRight();
                 ImageView im = (ImageView) f.getChildAt(0);
                 im.setLayoutParams(new FrameLayout.LayoutParams(-1, Math.round(w * (float) s[1] / s[0])));
-                im.setContentDescription(String.valueOf(i + 1));
+                im.setContentDescription(getString(R.string.page_of, i + 1, pages.size()));
+                TextView n = (TextView) f.getChildAt(1);
+                n.setText((i + 1) + " / " + pages.size());
+                Ui.gone(n, pages.size() < 2);
                 Img.into(im, img, 1400);
                 return f;
             }
         };
         l.setAdapter(adapter);
+        l.setOnItemClickListener((p, v, i, id) -> startActivity(new Intent(this, ZoomActivity.class).putExtra("doc", doc.id).putExtra("page", i)));
         c.addView(l, new LinearLayout.LayoutParams(-1, 0, 1));
 
         LinearLayout bar = Ui.row(this);
@@ -112,8 +122,13 @@ public class DocActivity extends Base {
         pages = doc.copy();
         adapter.notifyDataSetChanged();
         boolean done = doc.allRead();
-        info.setText(done ? pages(this, pages.size()) : pages(this, pages.size()) + ", " + getString(R.string.reading));
-        if (!done) Reader.ensure(doc, ok -> { if (alive()) info.setText(pages(this, doc.copy().size())); });
+        info.setText(done ? line() : pages(this, pages.size()) + ", " + getString(R.string.reading));
+        if (!done || doc.brief == null) Reader.ensure(doc, ok -> { if (alive()) { info.setText(line()); title(doc.name); } });
+    }
+
+    private String line() {
+        String n = pages(this, doc.copy().size());
+        return doc.brief == null || doc.brief.isEmpty() ? n : doc.brief + ", " + n;
     }
 
     private void menu(View v) {
@@ -146,6 +161,7 @@ public class DocActivity extends Base {
             String n = e.getText().toString().trim();
             if (n.isEmpty()) return;
             doc.name = n;
+            doc.auto = false;
             title(n);
             work(() -> { Store.save(this, doc); return true; }, x -> {});
         }).show();
@@ -178,8 +194,13 @@ public class DocActivity extends Base {
         Dialog d = new Dialog(this);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout c = Ui.col(this);
-        c.setPadding(dp(20), dp(20), dp(20), dp(20));
+        c.setPadding(dp(20), dp(10), dp(20), dp(20));
         c.setBackground(Ui.box(this, Ui.WHITE, 22));
+        View grip = new View(this);
+        grip.setBackground(Ui.box(this, 0xFFC9D3CE, 3));
+        LinearLayout.LayoutParams gp = Ui.lp(dp(38), dp(5), 0, 0, 0, dp(14));
+        gp.gravity = Gravity.CENTER_HORIZONTAL;
+        c.addView(grip, gp);
         c.addView(Ui.line(Ui.text(this, doc.name, 18, 700, Ui.INK)));
         TextView state = Ui.text(this, getString(R.string.working), 14, 400, Ui.GRAY);
         c.addView(state, Ui.wide(this, 2));
@@ -228,6 +249,7 @@ public class DocActivity extends Base {
         ScrollView s = new ScrollView(this);
         s.addView(c);
         d.setContentView(s);
+        d.getWindow().setWindowAnimations(R.style.Sheet);
         d.show();
         Window w = d.getWindow();
         w.setBackgroundDrawableResource(android.R.color.transparent);

@@ -32,6 +32,14 @@ final class Reader {
                     ok = false;
                 }
             }
+            if (ok && d.brief == null && Store.get(App.me, d.id) != null) {
+                try {
+                    d.describe();
+                    Store.save(App.me, d);
+                } catch (Exception e) {
+                    android.util.Log.w("Kolaya", "describe", e);
+                }
+            }
             boolean all = ok;
             App.UI.post(() -> done.run(all));
         });

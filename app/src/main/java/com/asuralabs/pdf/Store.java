@@ -57,7 +57,7 @@ final class Store {
         return d;
     }
 
-    static void save(Context c, Doc d) throws IOException, JSONException {
+    static synchronized void save(Context c, Doc d) throws IOException, JSONException {
         Img.writeText(new File(d.dir, "meta.json"), d.meta().toString());
         all(c);
         synchronized (Store.class) { if (!docs.contains(d)) docs.add(0, d); }
@@ -73,6 +73,7 @@ final class Store {
     /** Pages changed: the PDF this came from and the saved translations no longer match. */
     static void changed(Context c, Doc d) throws IOException, JSONException {
         d.original().delete();
+        d.brief = null;
         File[] f = d.dir.listFiles((x, n) -> n.startsWith("tr-"));
         if (f != null) for (File x : f) x.delete();
         save(c, d);

@@ -41,6 +41,10 @@ public class HomeActivity extends Base {
         lang = App.lang(this);
         build();
         if (b == null) incoming(getIntent());
+        if (!App.prefs(this).getBoolean("welcomed", false)) {
+            if (Store.all(this).isEmpty() && Intent.ACTION_MAIN.equals(getIntent().getAction())) startActivity(new Intent(this, WelcomeActivity.class));
+            else App.prefs(this).edit().putBoolean("welcomed", true).apply();
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("next", next); }
@@ -87,19 +91,39 @@ public class HomeActivity extends Base {
         soon = Ui.col(this);
         c.addView(soon);
 
-        c.addView(heading(R.string.tools), Ui.wide(this, 22));
-        Object[][] tools = {
-            {R.drawable.ic_letter, R.string.t_letter, LETTER}, {R.drawable.ic_sign, R.string.t_sign, SIGN}, {R.drawable.ic_hide, R.string.t_hide, HIDE},
-            {R.drawable.ic_size, R.string.t_size, SIZE}, {R.drawable.ic_merge, R.string.t_merge, -1}, {R.drawable.ic_photo, R.string.t_photo, -2},
-            {R.drawable.ic_reply, R.string.t_reply, -3}, {R.drawable.ic_idcard, R.string.t_id, -4}, {R.drawable.ic_text, R.string.t_text, TEXT}};
+        c.addView(heading(R.string.tools), Ui.wide(this, 24));
+        int[][] tools = {
+            {R.drawable.ic_letter, R.string.t_letter, LETTER}, {R.drawable.ic_sign, R.string.t_sign, SIGN}, {R.drawable.ic_hide, R.string.t_hide, HIDE}, {R.drawable.ic_size, R.string.t_size, SIZE},
+            {R.drawable.ic_merge, R.string.t_merge, -1}, {R.drawable.ic_photo, R.string.t_photo, -2}, {R.drawable.ic_reply, R.string.t_reply, -3}, {R.drawable.ic_idcard, R.string.t_id, -4}};
+        LinearLayout card = Ui.col(this);
+        card.setPadding(dp(6), dp(10), dp(6), dp(8));
+        card.setBackground(Ui.box(this, Ui.WHITE, 18));
         LinearLayout row = null;
         for (int i = 0; i < tools.length; i++) {
-            if (i % 3 == 0) { row = new LinearLayout(this); c.addView(row, Ui.wide(this, 10)); }
-            int act = (Integer) tools[i][2];
-            LinearLayout.LayoutParams p = Ui.share(dp(94));
-            if (i % 3 > 0) p.leftMargin = dp(10);
-            row.addView(Ui.tile(this, (Integer) tools[i][0], getString((Integer) tools[i][1]), Ui.WHITE, Ui.INK, false, v -> tool(act)), p);
+            if (i % 4 == 0) {
+                row = new LinearLayout(this);
+                row.setBaselineAligned(false);
+                card.addView(row);
+            }
+            int act = tools[i][2];
+            LinearLayout t = Ui.col(this);
+            t.setGravity(Gravity.CENTER_HORIZONTAL);
+            t.setPadding(dp(3), dp(8), dp(3), dp(8));
+            t.setBackground(Ui.tap(this, Ui.WHITE, 12));
+            ImageView ic = Ui.icon(this, tools[i][0], Ui.GREEN, 48);
+            ic.setPadding(dp(12), dp(12), dp(12), dp(12));
+            ic.setBackground(Ui.box(this, Ui.GROUND, 15));
+            t.addView(ic);
+            TextView l = Ui.text(this, getString(tools[i][1]), 12.5f, 600, Ui.INK);
+            l.setGravity(Gravity.CENTER);
+            l.setMaxLines(2);
+            t.addView(l, Ui.wide(this, 7));
+            t.setContentDescription(getString(tools[i][1]));
+            t.setAccessibilityDelegate(Ui.asButton());
+            t.setOnClickListener(v -> tool(act));
+            row.addView(t, Ui.share(-1));
         }
+        c.addView(card, Ui.wide(this, 10));
 
         listTitle = heading(R.string.recent);
         c.addView(listTitle, Ui.wide(this, 24));
@@ -143,12 +167,31 @@ public class HomeActivity extends Base {
         }, hit -> { if (q.equals(search.getText().toString().trim().toLowerCase(Locale.ROOT))) show(hit, q); });
     }
 
+    private final Runnable again = this::fill;
+
+    /** Several documents may finish reading at once; the list is drawn one time for all of them. */
+    private void again() { App.UI.removeCallbacks(again); App.UI.postDelayed(again, 250); }
+
     private void show(List<Doc> docs, String q) {
+        if (!alive()) return;
         list.removeAllViews();
-        if (docs.isEmpty()) list.addView(Ui.text(this, getString(q.isEmpty() ? R.string.no_docs : R.string.nothing_found), 15, 400, Ui.GRAY), Ui.wide(this, 10));
+        if (docs.isEmpty() && q.isEmpty()) {
+            LinearLayout e = Ui.row(this);
+            e.setPadding(dp(16), dp(16), dp(16), dp(16));
+            e.setBackground(Ui.ring(this, Ui.GROUND, 16, 1, 0xFFC9D3CE));
+            e.addView(Ui.icon(this, R.drawable.ic_pdf, Ui.GRAY, 30));
+            LinearLayout t = Ui.col(this);
+            t.addView(Ui.text(this, getString(R.string.no_docs_title), 15, 600, Ui.INK));
+            t.addView(Ui.text(this, getString(R.string.no_docs), 13, 400, Ui.GRAY), Ui.wide(this, 2));
+            LinearLayout.LayoutParams p = Ui.share(-2);
+            p.leftMargin = dp(14);
+            e.addView(t, p);
+            list.addView(e, Ui.wide(this, 8));
+        } else if (docs.isEmpty()) list.addView(Ui.text(this, getString(R.string.nothing_found), 15, 400, Ui.GRAY), Ui.wide(this, 10));
         for (int i = 0; i < Math.min(60, docs.size()); i++) {
             Doc d = docs.get(i);
             list.addView(item(d, v -> open(DocActivity.class, d)));
+            if (d.brief == null) Reader.ensure(d, ok -> { if (alive() && ok && d.brief != null && search.getText().length() == 0) again(); });
         }
         soon.removeAllViews();
         List<Reminders.Item> l = Reminders.all(this);
@@ -181,7 +224,7 @@ public class HomeActivity extends Base {
         Img.into(th, d.image(d.copy().get(0)), 200);
         LinearLayout t = Ui.col(this);
         t.addView(Ui.line(Ui.text(this, d.name, 15, 600, Ui.INK)));
-        t.addView(Ui.text(this, pages(this, d.copy().size()) + ", " + Dates.show(this, d.day()), 13, 400, Ui.GRAY));
+        t.addView(Ui.text(this, (d.brief == null || d.brief.isEmpty() ? pages(this, d.copy().size()) : d.brief) + ", " + Dates.show(this, d.day()), 13, 400, Ui.GRAY));
         r.addView(t, Ui.share(-2));
         r.setBackground(Ui.tap(this, Ui.GROUND, 8));
         r.setAccessibilityDelegate(Ui.asButton());
@@ -265,8 +308,10 @@ public class HomeActivity extends Base {
         boolean card = next == IDCARD;
         work(() -> {
             String stamp = Dates.stamp(), name = getString(card ? R.string.doc_id : kind == Scan.PHOTOS ? R.string.doc_photo : R.string.doc_scan, stamp);
-            if (kind == Scan.PDF) { String n = fileName(uris.get(0)); if (n != null) name = n; }
+            boolean auto = !card;
+            if (kind == Scan.PDF) { String n = fileName(uris.get(0)); if (n != null) { name = n; auto = false; } }
             Doc doc = Store.create(this, name);
+            doc.auto = auto;
             try {
                 if (card) { Bitmap b = twoSides(uris); Store.addPage(doc, b); b.recycle(); }
                 else for (Uri u : uris) { if (kind == Scan.PDF) Store.addPdf(this, doc, u); else Store.addPhoto(this, doc, u); }

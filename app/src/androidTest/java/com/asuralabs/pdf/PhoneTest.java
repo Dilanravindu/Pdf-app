@@ -60,7 +60,7 @@ public class PhoneTest {
 
     @Before public void start() {
         c = ins.getTargetContext();
-        App.prefs(c).edit().putString("lang", "si").commit();
+        App.prefs(c).edit().putString("lang", "si").putBoolean("welcomed", true).commit();
     }
 
     private static String de(LocalDate d) { return d.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")); }
@@ -146,6 +146,9 @@ public class PhoneTest {
 
     @Test public void a_openPdfFromAnotherApp() throws Exception {
         for (Doc d : Store.all(c)) Store.delete(c, d);
+        Activity w = open(WelcomeActivity.class, null);
+        shot("00-welcome");
+        end(w);
         Activity e = open(HomeActivity.class, null);
         shot("01-home-empty");
         end(e);
@@ -154,8 +157,19 @@ public class PhoneTest {
         waitFor("import", () -> !Store.all(c).isEmpty());
         assertEquals("Mahnung Muster", Store.all(c).get(0).name);
         waitFor("reading", () -> doc().allRead());
+        waitFor("short line", () -> doc().brief != null);
+        assertEquals("Mahnung, €84.20", doc().brief);
         shot("02-document");
         end(h);
+        Activity z = open(ZoomActivity.class, doc());
+        SystemClock.sleep(900);
+        long now = SystemClock.uptimeMillis();
+        for (int i = 0; i < 2; i++) {
+            ins.sendPointerSync(android.view.MotionEvent.obtain(now + i * 140, now + i * 140, android.view.MotionEvent.ACTION_DOWN, 420, 1050, 0));
+            ins.sendPointerSync(android.view.MotionEvent.obtain(now + i * 140, now + i * 140 + 40, android.view.MotionEvent.ACTION_UP, 420, 1050, 0));
+        }
+        shot("02b-zoom");
+        end(z);
     }
 
     @Test public void b_understand() throws Exception {
@@ -295,6 +309,28 @@ public class PhoneTest {
         shot("14-send");
         end(d);
         Store.delete(c, m);
+    }
+
+    @Test public void g_smartName() throws Exception {
+        Doc d = Store.create(c, "Scan 22.12.2026");
+        d.auto = true;
+        Store.copyPages(doc(), doc().copy(), d);
+        Store.save(c, d);
+        Reader.ensure(d, ok -> {});
+        waitFor("name", () -> !d.auto);
+        assertEquals("Muster Energie GmbH, Mahnung", d.name);
+        ins.runOnMainSync(() -> {});
+        Activity a = open(DocActivity.class, d);
+        android.view.ViewGroup root = (android.view.ViewGroup) a.getWindow().getDecorView();
+        View more = find(root, x -> a.getString(R.string.more).contentEquals(x.getContentDescription() == null ? "" : x.getContentDescription()));
+        ins.runOnMainSync(more::performClick);
+        shot("12b-menu");
+        ins.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        ins.runOnMainSync(() -> ((Base) a).ask(R.string.delete_q, R.string.delete_note, R.string.delete, () -> {}));
+        shot("12c-dialog");
+        ins.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        end(a);
+        Store.delete(c, d);
     }
 
     @Test public void h_replyAndQr() throws Exception {

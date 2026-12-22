@@ -224,5 +224,19 @@
   <string name="d_CONTRACT">Read how long it lasts and how to end it before you sign.</string>
   <string name="y_UNKNOWN">A letter</string>
   <string name="d_UNKNOWN">The app does not know this kind of letter. Open the translation to see what it says.</string>
+  <string name="law_short">Only a picture of your signature. When is that not enough?</string>
+  <string name="law_title">About this signature</string>
+  <string name="w_title">German letters, made clear</string>
+  <string name="w_1">Scan a letter</string>
+  <string name="w_1d">Or open a PDF from WhatsApp or email.</string>
+  <string name="w_2">See what it wants</string>
+  <string name="w_2d">What it is, how much, and until when.</string>
+  <string name="w_3">Sign and send</string>
+  <string name="w_3d">As a PDF, small enough for any form.</string>
+  <string name="w_go">Start</string>
+  <string name="w_free">Free. No account, no ads.</string>
+  <string name="zoom_help">Pinch to zoom</string>
+  <string name="page_of">Page %1$d of %2$d</string>
+  <string name="no_docs_title">No documents yet</string>
   <string name="widget_empty">No deadlines</string>
 </resources>

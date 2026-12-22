@@ -35,7 +35,7 @@ public class HideActivity extends Base {
         doc = doc();
         if (doc == null) return;
         pages = doc.copy();
-        root.setBackgroundColor(Ui.SOFT);
+        ground(Ui.SOFT);
         LinearLayout c = Ui.col(this);
         LinearLayout h = header(getString(R.string.hide_title));
         prev = Ui.iconButton(this, R.drawable.ic_left, getString(R.string.prev_page), 0, v -> page(at - 1));

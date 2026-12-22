@@ -31,11 +31,10 @@ final class Ui {
         int i = weight / 100;
         if (FACES[i] == null) {
             try {
-                FACES[i] = new Typeface.Builder(c.getAssets(), "hanken.ttf").setFontVariationSettings("'wght' " + weight).setWeight(weight).build();
+                FACES[i] = Typeface.create(c.getResources().getFont(R.font.brand), weight, false);
             } catch (RuntimeException e) {
-                FACES[i] = null;
+                FACES[i] = Typeface.create(Typeface.SANS_SERIF, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL);
             }
-            if (FACES[i] == null) FACES[i] = Typeface.create(Typeface.SANS_SERIF, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL);
         }
         return FACES[i];
     }

@@ -32,6 +32,8 @@
     <activity android:name=".PagesActivity"/>
     <activity android:name=".ReplyActivity" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
     <activity android:name=".SettingsActivity"/>
+    <activity android:name=".WelcomeActivity"/>
+    <activity android:name=".ZoomActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"/>
     <receiver android:name=".Reminders" android:exported="false">
       <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
     </receiver>
