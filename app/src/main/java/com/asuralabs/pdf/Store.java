@@ -92,7 +92,7 @@ final class Store {
     }
 
     static void addPdf(Context c, Doc d, Uri u) throws IOException {
-        File tmp = File.createTempFile("in", ".pdf", c.getCacheDir());
+        File tmp = File.createTempFile("import", ".pdf", c.getCacheDir());
         try {
             try (InputStream in = c.getContentResolver().openInputStream(u); OutputStream out = new FileOutputStream(tmp)) {
                 if (in == null) throw new IOException("empty");
