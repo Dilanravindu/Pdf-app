@@ -27,6 +27,8 @@ final class Reader {
 
     /** The pages that hold the facts of a letter. */
     static final int LEAD = 2;
+    /** Pages that can still add an amount or a date once they are read. */
+    static final int FACTS = 4;
     private static final AtomicLong COUNT = new AtomicLong();
 
     /** One step of work. Lower rank goes first, so a page someone waits for is read before the rest of a long PDF. */
@@ -58,14 +60,7 @@ final class Reader {
                 fresh = true;
             }
             if (fresh) android.util.Log.i("Paperklar", "read first pages in " + (SystemClock.elapsedRealtime() - t) + " ms");
-            if (ok && d.brief == null && Store.get(App.me, d.id) != null) {
-                try {
-                    d.describe();
-                    Store.save(App.me, d);
-                } catch (Exception e) {
-                    android.util.Log.w("Paperklar", "describe", e);
-                }
-            }
+            if (ok && d.brief == null) describe(d);
             boolean all = ok;
             App.UI.post(() -> done.run(all));
         }));
@@ -77,7 +72,21 @@ final class Reader {
         lead(d, first -> { if (!first) ok.set(false); });
         int rank = waiting ? 1 : 2;
         for (String p : d.copy()) if (!d.isRead(p)) LINE.execute(new Job(rank, () -> { if (!d.isRead(p) && !tryPage(d, p)) ok.set(false); }));
-        LINE.execute(new Job(rank, () -> App.UI.post(() -> done.run(ok.get()))));
+        boolean more = d.copy().size() > LEAD && !d.allRead();
+        LINE.execute(new Job(rank, () -> {
+            if (more && ok.get()) describe(d);
+            App.UI.post(() -> done.run(ok.get()));
+        }));
+    }
+
+    private static void describe(Doc d) {
+        if (Store.get(App.me, d.id) == null) return;
+        try {
+            d.describe();
+            Store.save(App.me, d);
+        } catch (Exception e) {
+            android.util.Log.w("Paperklar", "describe", e);
+        }
     }
 
     private static boolean tryPage(Doc d, String p) {

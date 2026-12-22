@@ -173,7 +173,7 @@ f_missing|Fill in your name and who gets the letter|ඔයාගේ නමයි
 r_note|A general letter, not legal advice. For court letters or large sums, ask an advice centre.|මේක සාමාන්‍ය ලිපියක්, නීති උපදෙසක් නෙවෙයි. උසාවි ලිපි හෝ ලොකු ගණන් නම් උපදෙස් මධ්‍යස්ථානයකින් අහන්න.
 s_language|Language of the app|App එකේ භාෂාව
 s_look|Look|පෙනුම
-look_phone|Like phone|Phone එකේ විදිහට
+look_phone|Auto|Auto
 look_light|Light|Light
 look_dark|Dark|Dark
 s_target|Translate letters into|ලිපි පරිවර්තනය කරන භාෂාව

@@ -121,7 +121,7 @@ final class Doc {
     List<Row> letterRows() {
         List<Row> rows = new ArrayList<>();
         List<String> ps = copy();
-        for (int i = 0; i < Math.min(Reader.LEAD, ps.size()); i++) rows.addAll(rows(ps.get(i), i));
+        for (int i = 0; i < Math.min(Reader.FACTS, ps.size()); i++) rows.addAll(rows(ps.get(i), i));
         return rows;
     }
 
