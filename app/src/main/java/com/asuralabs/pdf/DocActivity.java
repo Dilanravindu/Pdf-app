@@ -15,7 +15,6 @@ import android.print.PrintDocumentAdapter;
 import android.print.PrintDocumentInfo;
 import android.print.PrintManager;
 import android.text.InputType;
-import android.text.format.Formatter;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -211,7 +210,7 @@ public class DocActivity extends Base {
                     if (mine != turn[0]) return;
                     ready = f;
                     go.setAlpha(f == null ? 0.35f : 1);
-                    state.setText(f == null ? getString(R.string.size_fail) : getString(R.string.size_ready, Formatter.formatShortFileSize(this, f.length())));
+                    state.setText(f == null ? getString(R.string.size_fail) : getString(R.string.size_ready, size(f.length())));
                 }, e -> { state.setText(R.string.err_any); });
             });
         }
@@ -235,6 +234,10 @@ public class DocActivity extends Base {
         w.setGravity(Gravity.BOTTOM);
         w.setLayout(-1, -2);
         chip[0].performClick();
+    }
+
+    private static String size(long n) {
+        return n < 1_000_000 ? Math.max(1, Math.round(n / 1000f)) + " KB" : String.format(java.util.Locale.US, "%.1f MB", n / 1_000_000f);
     }
 
     private void save(File f) {

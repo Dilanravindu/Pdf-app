@@ -103,7 +103,7 @@
   <string name="p_left">Earlier</string>
   <string name="p_right">Later</string>
   <string name="p_rotate">Rotate</string>
-  <string name="p_split">New document</string>
+  <string name="p_split">Split off</string>
   <string name="p_keep_one">A document needs at least one page</string>
   <string name="split_done">Saved as a new document</string>
   <string name="letter_from">From %1$s</string>

@@ -252,8 +252,8 @@ public class LetterActivity extends Base {
                 if (z > m[0] && a < m[1]) c.drawRect(w.l * bw - 5, w.t * bh - 4, w.r * bw + 5, w.b * bh + 4, mark);
             }
         }
-        int x = Math.max(0, Math.round((l - 0.03f) * bw)), y = Math.max(0, Math.round((top - 0.008f) * bh));
-        int w = Math.min(b.getWidth() - x, Math.round((r - l + 0.06f) * bw)), h = Math.min(b.getHeight() - y, Math.round((bottom - top + 0.016f) * bh));
+        int x = Math.max(0, Math.round((l - 0.03f) * bw)), y = Math.max(0, Math.round((top - 0.003f) * bh));
+        int w = Math.min(b.getWidth() - x, Math.round((r - l + 0.06f) * bw)), h = Math.min(b.getHeight() - y, Math.round((bottom - top + 0.008f) * bh));
         if (w < bw * 0.5f) { x = Math.max(0, Math.min(x, Math.round(bw * 0.5f))); w = Math.min(b.getWidth() - x, Math.round(bw * 0.5f)); }
         Bitmap out = Bitmap.createBitmap(b, x, y, Math.max(1, w), Math.max(1, h));
         if (out != b) b.recycle();

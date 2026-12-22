@@ -135,11 +135,11 @@ final class Ui {
     /** Icon above a word, used in the tool grid and the bars at the bottom. */
     static LinearLayout tile(Context c, int icon, CharSequence label, int bg, int fg, boolean centered, View.OnClickListener l) {
         LinearLayout b = col(c);
-        b.setGravity(centered ? Gravity.CENTER : Gravity.START | Gravity.CENTER_VERTICAL);
-        b.setPadding(dp(c, centered ? 4 : 12), dp(c, 10), dp(c, centered ? 4 : 8), dp(c, 10));
+        b.setGravity(centered ? Gravity.CENTER : Gravity.START | Gravity.TOP);
+        b.setPadding(dp(c, centered ? 3 : 12), dp(c, centered ? 8 : 13), dp(c, centered ? 4 : 8), dp(c, 10));
         b.setBackground(tap(c, bg, 14));
         b.addView(icon(c, icon, fg == INK ? GREEN : fg, 24));
-        TextView t = text(c, label, 13.5f, 600, fg);
+        TextView t = text(c, label, centered ? 12.5f : 13.5f, 600, fg);
         t.setMaxLines(2);
         t.setEllipsize(TextUtils.TruncateAt.END);
         if (centered) t.setGravity(Gravity.CENTER);

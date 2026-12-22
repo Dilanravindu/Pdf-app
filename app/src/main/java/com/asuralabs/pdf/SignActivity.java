@@ -91,7 +91,7 @@ public class SignActivity extends Base {
     private void page(int i) {
         if (i < 0 || i >= pages.size()) return;
         at = i;
-        title(getString(R.string.sign_title, i + 1, pages.size()));
+        title(pages.size() == 1 ? getString(R.string.t_sign) : getString(R.string.sign_title, i + 1, pages.size()));
         for (View v : new View[]{prev, next}) Ui.gone(v, pages.size() == 1);
         prev.setAlpha(i == 0 ? 0.3f : 1);
         next.setAlpha(i == pages.size() - 1 ? 0.3f : 1);
@@ -133,11 +133,11 @@ public class SignActivity extends Base {
             v.setContentDescription(getString(R.string.your_signs));
             v.setOnClickListener(k -> put(BitmapFactory.decodeFile(x.getPath()), 0.3f));
             v.setOnLongClickListener(k -> { ask(R.string.remove_sign_q, 0, R.string.delete, () -> { x.delete(); fill(); }); return true; });
-            signs.addView(v, Ui.lp(dp(108), dp(68), 0, 0, dp(9), 0));
+            signs.addView(v, Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
         }
-        signs.addView(small(R.drawable.ic_plus, R.string.draw_new, Ui.INK, Ui.WHITE, v -> draw()), Ui.lp(dp(108), dp(68), 0, 0, dp(9), 0));
-        signs.addView(small(R.drawable.ic_bell, R.string.add_date, Ui.GROUND, Ui.INK, v -> put(words(Dates.stamp()), 0.16f)), Ui.lp(dp(84), dp(68), 0, 0, dp(9), 0));
-        signs.addView(small(R.drawable.ic_text, R.string.add_words, Ui.GROUND, Ui.INK, v -> askWords()), Ui.lp(dp(84), dp(68), 0, 0, 0, 0));
+        signs.addView(small(R.drawable.ic_plus, R.string.draw_new, Ui.INK, Ui.WHITE, v -> draw()), Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
+        signs.addView(small(R.drawable.ic_date, R.string.add_date, Ui.GROUND, Ui.INK, v -> put(words(Dates.stamp()), 0.16f)), Ui.lp(dp(84), dp(86), 0, 0, dp(9), 0));
+        signs.addView(small(R.drawable.ic_text, R.string.add_words, Ui.GROUND, Ui.INK, v -> askWords()), Ui.lp(dp(84), dp(86), 0, 0, 0, 0));
         signs.setTag(f.length);
     }
 

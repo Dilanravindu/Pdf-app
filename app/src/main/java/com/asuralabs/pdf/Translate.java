@@ -33,6 +33,17 @@ final class Translate {
         return own.equalsIgnoreCase(n) ? n : own + " (" + n + ")";
     }
 
+    /** Words from letters that the small offline translator gets wrong, replaced by plain ones it knows. */
+    private static final String[][] PLAIN = {
+        {"Mahngebühr(en)?", "zusätzliche Gebühr"}, {"([Ll]etzte |[Zz]weite |[Dd]ritte )?Mahnung", "$1Zahlungserinnerung"}, {"bis zum (?=\\d)", "spätestens bis zum "},
+        {"Bußgeldbescheid", "Bescheid über eine Geldstrafe"}, {"Nebenkostenabrechnung", "Abrechnung der Nebenkosten"}, {"Säumniszuschlag", "Gebühr für verspätete Zahlung"},
+        {"Einzugsermächtigung|Lastschriftmandat", "Erlaubnis zum Abbuchen"}, {"Widerspruch einlegen", "schriftlich widersprechen"}, {"Sehr geehrte Damen und Herren", "Guten Tag"}};
+
+    static String plain(String s) {
+        for (String[] p : PLAIN) s = s.replaceAll("(?<!\\p{L})(?:" + p[0] + ")", p[1].contains("$1") ? p[1] : java.util.regex.Matcher.quoteReplacement(p[1]));
+        return s.replace("spätestens spätestens", "spätestens");
+    }
+
     /** Call in the background. */
     static String letter(Doc d, String target) throws Exception {
         File cache = new File(d.dir, "tr-" + target + ".txt");
@@ -43,7 +54,7 @@ final class Translate {
             StringBuilder sb = new StringBuilder();
             for (String p : LetterParser.paragraphs(d.allRows())) {
                 if (sb.length() > 0) sb.append("\n\n");
-                sb.append(Tasks.await(t.translate(p), 60, TimeUnit.SECONDS));
+                sb.append(Tasks.await(t.translate(plain(p)), 60, TimeUnit.SECONDS));
             }
             Img.writeText(cache, sb.toString());
             return sb.toString();

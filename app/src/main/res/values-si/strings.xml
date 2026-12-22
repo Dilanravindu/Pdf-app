@@ -72,7 +72,7 @@
   <string name="saved">Save කළා</string>
   <string name="sign_title">අත්සන් කරන්න: %2$d න් %1$d වෙනි පිටුව</string>
   <string name="your_signs">ඔයාගේ අත්සන්</string>
-  <string name="draw_new">අලුතෙන් අඳින්න</string>
+  <string name="draw_new">අලුත් එකක්</string>
   <string name="draw_title">ඇඟිල්ලෙන් අත්සන් කරන්න</string>
   <string name="clear">මකන්න</string>
   <string name="add_date">දවස</string>
@@ -103,7 +103,7 @@
   <string name="p_left">ඉස්සරහට</string>
   <string name="p_right">පස්සට</string>
   <string name="p_rotate">කරකවන්න</string>
-  <string name="p_split">වෙනම එකක්</string>
+  <string name="p_split">වෙන් කරන්න</string>
   <string name="p_keep_one">එක පිටුවක්වත් තියෙන්න ඕන</string>
   <string name="split_done">වෙනම ලියවිල්ලක් විදිහට save කළා</string>
   <string name="letter_from">එව්වේ: %1$s</string>

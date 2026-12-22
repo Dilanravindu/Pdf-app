@@ -74,7 +74,7 @@ no_app|No app found for this|ඒකට app එකක් නෑ
 saved|Saved|Save කළා
 sign_title|Sign page %1$d of %2$d|අත්සන් කරන්න: %2$d න් %1$d වෙනි පිටුව
 your_signs|Your signatures|ඔයාගේ අත්සන්
-draw_new|Draw new|අලුතෙන් අඳින්න
+draw_new|Draw new|අලුත් එකක්
 draw_title|Sign with your finger|ඇඟිල්ලෙන් අත්සන් කරන්න
 clear|Clear|මකන්න
 add_date|Date|දවස
@@ -105,7 +105,7 @@ pages_help|Tap pages to choose them|පිටු tap කරලා තෝරන�
 p_left|Earlier|ඉස්සරහට
 p_right|Later|පස්සට
 p_rotate|Rotate|කරකවන්න
-p_split|New document|වෙනම එකක්
+p_split|Split off|වෙන් කරන්න
 p_keep_one|A document needs at least one page|එක පිටුවක්වත් තියෙන්න ඕන
 split_done|Saved as a new document|වෙනම ලියවිල්ලක් විදිහට save කළා
 letter_from|From %1$s|එව්වේ: %1$s
