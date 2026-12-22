@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.asuralabs.pdf'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.asuralabs.pdf'
+        minSdk 28
+        targetSdk 36
+        def run = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
+        versionCode Integer.parseInt(run)
+        versionName '0.1.' + run
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        ndk { abiFilters(*(project.hasProperty('emulator') ? ['x86_64'] : ['arm64-v8a', 'armeabi-v7a'])) }
+    }
+    signingConfigs {
+        // One key for every test build, so an update installs over the old one. Google Play needs a separate, secret key.
+        debug {
+            storeFile file('debug.keystore')
+            storeType 'PKCS12'
+            storePassword 'android'
+            keyAlias 'debugkey'
+            keyPassword 'android'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress 'ttf' }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'com.google.android.gms:play-services-mlkit-document-scanner:16.0.0'
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'com.google.mlkit:translate:17.0.3'
+    implementation 'com.google.zxing:core:3.5.3'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}

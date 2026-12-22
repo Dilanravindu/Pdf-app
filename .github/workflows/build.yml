@@ -1,0 +1,61 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Test and build
+        run: |
+          set -o pipefail
+          gradle --console=plain testDebugUnitTest assembleDebug 2>&1 | tee build.log
+          cp app/build/outputs/apk/debug/app-debug.apk Kolaya.apk
+          ls -l Kolaya.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Kolaya-apk, path: Kolaya.apk }
+      - name: Put the APK under Releases
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Kolaya.apk --title "Kolaya (build ${{ github.run_number }})" --notes "Phone එකෙන් Kolaya.apk download කරලා install කරන්න." --target "${{ github.sha }}"
+
+  phone:
+    name: Try it on an emulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: gradle --console=plain -Pemulator assembleDebug assembleDebugAndroidTest
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash tools/phone-test.sh
+      - name: Keep screenshots (branch ci-log)
+        if: always()
+        run: |
+          mkdir -p out && cd out
+          echo "${{ job.status }} run=${{ github.run_number }} sha=${{ github.sha }}" > status.txt
+          git init -q && git checkout -q -b ci-log
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-log

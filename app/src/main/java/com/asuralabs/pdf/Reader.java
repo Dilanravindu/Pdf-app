@@ -1,0 +1,61 @@
+package com.asuralabs.pdf;
+
+import android.graphics.Bitmap;
+
+import com.asuralabs.pdf.core.Row;
+import com.google.android.gms.tasks.Tasks;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.Text;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Turns page pictures into text, on the phone. */
+final class Reader {
+    private static TextRecognizer engine;
+
+    private Reader() {}
+
+    /** Reads the pages that have no text yet, then calls done on the main thread (true when every page was read). */
+    static void ensure(Doc d, Base.Done<Boolean> done) {
+        App.READER.execute(() -> {
+            boolean ok = true;
+            for (String p : d.copy()) {
+                if (d.isRead(p) || !d.image(p).exists()) continue;
+                try {
+                    page(d, p);
+                } catch (Exception | OutOfMemoryError e) {
+                    android.util.Log.w("Kolaya", "read page", e);
+                    ok = false;
+                }
+            }
+            boolean all = ok;
+            App.UI.post(() -> done.run(all));
+        });
+    }
+
+    static void page(Doc d, String p) throws Exception {
+        if (engine == null) engine = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        Bitmap b = Img.load(d.image(p), Store.MAX_SIDE);
+        try {
+            float w = b.getWidth(), h = b.getHeight();
+            Text t = Tasks.await(engine.process(InputImage.fromBitmap(b, 0)));
+            List<List<Row.Word>> lines = new ArrayList<>();
+            for (Text.TextBlock k : t.getTextBlocks()) for (Text.Line l : k.getLines()) {
+                List<Row.Word> ws = new ArrayList<>();
+                for (Text.Element e : l.getElements()) {
+                    android.graphics.Rect r = e.getBoundingBox();
+                    if (r == null || e.getText().trim().isEmpty()) continue;
+                    ws.add(new Row.Word(e.getText().trim(), r.left / w, r.top / h, r.right / w, r.bottom / h));
+                }
+                lines.add(ws);
+            }
+            d.saveRows(p, Row.group(0, lines));
+        } finally {
+            b.recycle();
+        }
+    }
+}

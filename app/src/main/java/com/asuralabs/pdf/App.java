@@ -1,0 +1,69 @@
+package com.asuralabs.pdf;
+
+import android.app.Activity;
+import android.app.Application;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class App extends Application implements Application.ActivityLifecycleCallbacks {
+    static final ExecutorService POOL = Executors.newFixedThreadPool(3);
+    /** Text recognition runs one page at a time, so memory stays low. */
+    static final ExecutorService READER = Executors.newSingleThreadExecutor();
+    static final Handler UI = new Handler(Looper.getMainLooper());
+    static final long LOCK_AFTER = 60_000;
+    static boolean unlocked;
+    private static int started;
+    private static long leftAt;
+
+    static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences("app", MODE_PRIVATE);
+    }
+
+    static String lang(Context c) {
+        String def = Locale.getDefault().getLanguage().equals("si") ? "si" : "en";
+        return prefs(c).getString("lang", def);
+    }
+
+    static Context localized(Context c) {
+        Configuration cfg = new Configuration(c.getResources().getConfiguration());
+        cfg.setLocale(new Locale(lang(c)));
+        return c.createConfigurationContext(cfg);
+    }
+
+    @Override public void onCreate() {
+        super.onCreate();
+        registerActivityLifecycleCallbacks(this);
+        channel();
+        POOL.execute(() -> Img.clearDir(new java.io.File(getCacheDir(), "share")));
+    }
+
+    void channel() {
+        NotificationChannel ch = new NotificationChannel("deadlines", localized(this).getString(R.string.notif_channel), NotificationManager.IMPORTANCE_HIGH);
+        getSystemService(NotificationManager.class).createNotificationChannel(ch);
+    }
+
+    @Override public void onActivityStarted(Activity a) {
+        if (started++ == 0 && leftAt > 0 && SystemClock.elapsedRealtime() - leftAt > LOCK_AFTER) unlocked = false;
+    }
+
+    @Override public void onActivityStopped(Activity a) {
+        if (--started == 0) leftAt = SystemClock.elapsedRealtime();
+    }
+
+    @Override public void onActivityCreated(Activity a, Bundle b) {}
+    @Override public void onActivityResumed(Activity a) {}
+    @Override public void onActivityPaused(Activity a) {}
+    @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
+    @Override public void onActivityDestroyed(Activity a) {}
+}
