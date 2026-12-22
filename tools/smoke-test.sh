@@ -12,7 +12,8 @@ open_pdf() { # name
   adb logcat -d -s Paperklar | grep -E "opened|read first|page with" | sed "s/.*: /$1: /" | tee -a out/speed.txt
 }
 adb shell settings put global hide_error_dialogs 1
-adb push tools/test-letter.pdf /sdcard/Download/test-letter.pdf
+# Right after the start the storage is not ready yet.
+for i in $(seq 1 30); do adb push tools/test-letter.pdf /sdcard/Download/test-letter.pdf && break; sleep 3; done
 adb shell content call --method scan_file --uri content://media --arg /sdcard/Download/test-letter.pdf
 ID=$(adb shell "content query --uri content://media/external/file --projection _id --where \"_display_name='test-letter.pdf'\"" | sed -n 's/.*_id=\([0-9]*\).*/\1/p' | head -1)
 echo "media id $ID"
