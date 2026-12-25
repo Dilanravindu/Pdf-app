@@ -167,11 +167,11 @@ public class PhoneTest {
         int[] at = new int[2];
         v.getLocationOnScreen(at);
         float mx = at[0] + v.getWidth() / 2f, my = at[1] + v.getHeight() / 2f;
-        pinch(mx, my, 90, 380);
+        pinch(mx, my, 90, 300);
         SystemClock.sleep(900);
         assertTrue("zoomed to " + v.scale, v.scale > 2);
         shot("02b-zoom");
-        pinch(mx, my, 380, 60);
+        pinch(mx, my, 300, 60);
         assertEquals("back to the whole page", 1, v.scale, 0.01f);
         long now = SystemClock.uptimeMillis();
         for (int i = 0; i < 2; i++) {

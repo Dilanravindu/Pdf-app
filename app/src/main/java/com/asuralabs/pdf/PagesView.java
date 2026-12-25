@@ -16,7 +16,6 @@ import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.OverScroller;
@@ -46,10 +45,10 @@ final class PagesView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF r = new RectF();
     private final OverScroller roll;
-    private final ScaleGestureDetector pinch;
     private final GestureDetector hand;
-    private boolean pinched, skip;
-    private float px, py;
+    /** Two fingers were down in this touch; until the last one leaves, the fingers move the page by themselves. */
+    private boolean pinched;
+    private float px, py, span;
     /** The sharp picture of one part of the pages, and where it belongs. */
     private Bitmap sharp;
     private RectF sharpAt;
@@ -59,24 +58,16 @@ final class PagesView extends View {
         super(c);
         d = c.getResources().getDisplayMetrics().density;
         roll = new OverScroller(c);
-        pinch = new ScaleGestureDetector(c, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
-            @Override public boolean onScaleBegin(ScaleGestureDetector g) { pinched = true; px = g.getFocusX(); py = g.getFocusY(); return true; }
-            @Override public boolean onScale(ScaleGestureDetector g) { zoom(scale * g.getScaleFactor(), px, py, px = g.getFocusX(), py = g.getFocusY()); return true; }
-            @Override public void onScaleEnd(ScaleGestureDetector g) { skip = true; }
-        });
         hand = new GestureDetector(c, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) { roll.forceFinished(true); return true; }
             @Override public boolean onDoubleTap(MotionEvent e) { glide(scale > 1.4f ? 1 : 2.5f, e.getX(), e.getY()); return true; }
             @Override public boolean onScroll(MotionEvent a, MotionEvent b, float dx, float dy) {
-                // The first step after a pinch still counts from the finger that has left.
-                if (skip) { skip = false; return true; }
                 x += dx;
                 y += dy;
                 keep();
                 return true;
             }
             @Override public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
-                if (pinched) return false;
                 roll.fling(Math.round(x), Math.round(y), Math.round(-vx), Math.round(-vy), 0, Math.round(mostX()), 0, Math.round(mostY()));
                 invalidate();
                 return true;
@@ -144,9 +135,27 @@ final class PagesView extends View {
 
     @SuppressLint("ClickableViewAccessibility")
     @Override public boolean onTouchEvent(MotionEvent e) {
-        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) pinched = skip = false;
-        pinch.onTouchEvent(e);
-        if (!pinch.isInProgress()) hand.onTouchEvent(e);
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) pinched = false;
+        if (act == MotionEvent.ACTION_POINTER_DOWN && !pinched) {
+            pinched = true;
+            MotionEvent stop = MotionEvent.obtain(e);
+            stop.setAction(MotionEvent.ACTION_CANCEL);
+            hand.onTouchEvent(stop);
+            stop.recycle();
+        }
+        if (!pinched) return hand.onTouchEvent(e);
+        // Android's own detector ignores fingers closer than 27 mm, which feels broken on a small page.
+        int gone = act == MotionEvent.ACTION_POINTER_UP ? e.getActionIndex() : -1, n = 0;
+        float fx = 0, fy = 0, wide = 0;
+        for (int i = 0; i < e.getPointerCount(); i++) if (i != gone) { fx += e.getX(i); fy += e.getY(i); n++; }
+        fx /= n;
+        fy /= n;
+        for (int i = 0; i < e.getPointerCount(); i++) if (i != gone) wide += (float) Math.hypot(e.getX(i) - fx, e.getY(i) - fy) / n;
+        if (act == MotionEvent.ACTION_MOVE) zoom(n > 1 && span > d && wide > d ? scale * wide / span : scale, px, py, fx, fy);
+        px = fx;
+        py = fy;
+        span = wide;
         return true;
     }
 

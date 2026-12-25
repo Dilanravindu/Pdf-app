@@ -28,9 +28,9 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
-            bash tools/monkey.sh
-            echo "release ok" > out/speed.txt
-            bash tools/phone-test.sh
+            mkdir -p out && echo "release ok" > out/speed.txt
+            ONLY="$(cat tools/only.txt 2>/dev/null)" bash tools/phone-test.sh
+            [ -s tools/only.txt ] || bash tools/monkey.sh
       - name: Keep screenshots (branch ci-try)
         if: always()
         run: |
