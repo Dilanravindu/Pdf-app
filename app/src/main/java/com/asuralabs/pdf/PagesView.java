@@ -50,7 +50,7 @@ final class PagesView extends View {
     private boolean pinched;
     private float px, py, span;
     /** The sharp picture of one part of the pages, and where it belongs. */
-    private Bitmap sharp;
+    Bitmap sharp;
     private RectF sharpAt;
     private volatile int turn;
 

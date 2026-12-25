@@ -308,6 +308,16 @@ public class PhoneTest {
         assertEquals(one.getWidth(), two.getWidth());
         SystemClock.sleep(1200);
         shot("10-signed");
+        // A signed copy has no PDF behind it; the sharp part comes from the page picture.
+        Activity z = open(DocActivity.class, s);
+        SystemClock.sleep(1200);
+        PagesView v = (PagesView) find(z.getWindow().getDecorView(), x -> x instanceof PagesView);
+        int[] at = new int[2];
+        v.getLocationOnScreen(at);
+        pinch(at[0] + v.getWidth() / 2f, at[1] + v.getHeight() / 2f, 90, 300);
+        waitFor("sharp part", () -> v.sharp != null);
+        shot("10b-signed-zoom");
+        end(z);
     }
 
     @Test public void f_hide() throws Exception {

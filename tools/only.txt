@@ -1,1 +1,0 @@
-com.asuralabs.pdf.PhoneTest#a_openPdfFromAnotherApp,com.asuralabs.pdf.PhoneTest#g_y_print,com.asuralabs.pdf.PhoneTest#g_sizesAndPdf
