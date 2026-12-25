@@ -30,7 +30,10 @@ abstract class Base extends Activity {
     private String style;
     private TextView busyText;
 
-    @Override protected void attachBaseContext(Context c) { super.attachBaseContext(App.localized(c)); }
+    /** Without our language setting. Android prints only for a context that belongs to a screen, and the one with our language does not. */
+    protected Context plain;
+
+    @Override protected void attachBaseContext(Context c) { plain = c; super.attachBaseContext(App.localized(c)); }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);

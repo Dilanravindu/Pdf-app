@@ -24,6 +24,7 @@ final class Scan {
             .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG).setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL);
         if (limit > 0) o.setPageLimit(limit);
         GmsDocumentScanning.getClient(o.build()).getStartScanIntent(a).addOnSuccessListener(s -> {
+            if (!a.alive()) return;
             try {
                 a.startIntentSenderForResult(s, SCAN, null, 0, 0, 0);
             } catch (IntentSender.SendIntentException e) {

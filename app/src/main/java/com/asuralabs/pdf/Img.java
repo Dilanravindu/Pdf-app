@@ -98,6 +98,26 @@ final class Img {
         });
     }
 
+    private static final java.util.Set<String> COMING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** A page picture from memory. If it is not there yet it is loaded, and ready runs on the main thread. */
+    static Bitmap page(File f, int max, Runnable ready) {
+        String key = f.getPath() + "@" + max;
+        Bitmap b = THUMBS.get(key);
+        if (b != null || !COMING.add(key)) return b;
+        App.POOL.execute(() -> {
+            try {
+                Bitmap n = load(f, max);
+                App.UI.post(() -> { THUMBS.put(key, n); ready.run(); });
+            } catch (IOException | RuntimeException | OutOfMemoryError e) {
+                android.util.Log.w("Paperklar", "page", e);
+            } finally {
+                COMING.remove(key);
+            }
+        });
+        return null;
+    }
+
     static void copy(InputStream in, OutputStream out) throws IOException {
         byte[] b = new byte[64 * 1024];
         int n;

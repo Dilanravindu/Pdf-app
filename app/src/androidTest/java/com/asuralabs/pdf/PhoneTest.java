@@ -161,15 +161,50 @@ public class PhoneTest {
         assertEquals("Mahnung, €84.20", doc().brief);
         shot("02-document");
         end(h);
-        Activity z = open(ZoomActivity.class, doc());
+        Activity z = open(DocActivity.class, doc());
+        SystemClock.sleep(1200);
+        PagesView v = (PagesView) find(z.getWindow().getDecorView(), x -> x instanceof PagesView);
+        int[] at = new int[2];
+        v.getLocationOnScreen(at);
+        float mx = at[0] + v.getWidth() / 2f, my = at[1] + v.getHeight() / 2f;
+        pinch(mx, my, 90, 380);
         SystemClock.sleep(900);
+        assertTrue("zoomed to " + v.scale, v.scale > 2);
+        shot("02b-zoom");
+        pinch(mx, my, 380, 60);
+        assertEquals("back to the whole page", 1, v.scale, 0.01f);
         long now = SystemClock.uptimeMillis();
         for (int i = 0; i < 2; i++) {
-            ins.sendPointerSync(android.view.MotionEvent.obtain(now + i * 140, now + i * 140, android.view.MotionEvent.ACTION_DOWN, 420, 1050, 0));
-            ins.sendPointerSync(android.view.MotionEvent.obtain(now + i * 140, now + i * 140 + 40, android.view.MotionEvent.ACTION_UP, 420, 1050, 0));
+            ins.sendPointerSync(android.view.MotionEvent.obtain(now + i * 140, now + i * 140, android.view.MotionEvent.ACTION_DOWN, mx, my - 200, 0));
+            ins.sendPointerSync(android.view.MotionEvent.obtain(now + i * 140, now + i * 140 + 40, android.view.MotionEvent.ACTION_UP, mx, my - 200, 0));
         }
-        shot("02b-zoom");
+        SystemClock.sleep(900);
+        assertEquals("double tap", 2.5f, v.scale, 0.01f);
+        shot("02c-doubletap");
+        ins.getUiAutomation().setRotation(android.app.UiAutomation.ROTATION_FREEZE_90);
+        SystemClock.sleep(1500);
+        shot("02d-sideways");
+        ins.getUiAutomation().setRotation(android.app.UiAutomation.ROTATION_FREEZE_0);
+        SystemClock.sleep(1200);
         end(z);
+    }
+
+    /** Two fingers above each other, from one distance to another. */
+    private void pinch(float x, float y, float from, float to) {
+        android.view.MotionEvent.PointerProperties[] p = {new android.view.MotionEvent.PointerProperties(), new android.view.MotionEvent.PointerProperties()};
+        android.view.MotionEvent.PointerCoords[] c = {new android.view.MotionEvent.PointerCoords(), new android.view.MotionEvent.PointerCoords()};
+        for (int i = 0; i < 2; i++) { p[i].id = i; p[i].toolType = android.view.MotionEvent.TOOL_TYPE_FINGER; c[i].pressure = c[i].size = 1; }
+        long t = SystemClock.uptimeMillis();
+        int second = android.view.MotionEvent.ACTION_POINTER_DOWN | 1 << android.view.MotionEvent.ACTION_POINTER_INDEX_SHIFT, up = android.view.MotionEvent.ACTION_POINTER_UP | 1 << android.view.MotionEvent.ACTION_POINTER_INDEX_SHIFT;
+        for (int k = -2; k <= 26; k++) {
+            float q = from + (to - from) * Math.max(0, Math.min(24, k)) / 24f;
+            c[0].x = c[1].x = x; c[0].y = y - q; c[1].y = y + q;
+            int a = k == -2 ? android.view.MotionEvent.ACTION_DOWN : k == -1 ? second : k == 25 ? up : k == 26 ? android.view.MotionEvent.ACTION_UP : android.view.MotionEvent.ACTION_MOVE;
+            android.view.MotionEvent e = android.view.MotionEvent.obtain(t, SystemClock.uptimeMillis(), a, k == -2 || k == 26 ? 1 : 2, p, c, 0, 0, 1, 1, 0, 0, android.view.InputDevice.SOURCE_TOUCHSCREEN, 0);
+            assertTrue(ins.getUiAutomation().injectInputEvent(e, true));
+            e.recycle();
+            SystemClock.sleep(12);
+        }
     }
 
     @Test public void b_understand() throws Exception {

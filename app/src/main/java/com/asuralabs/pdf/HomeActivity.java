@@ -293,7 +293,8 @@ public class HomeActivity extends Base {
     @SuppressWarnings("deprecation")
     private void incoming(Intent i) {
         String a = i.getAction();
-        if (a == null) return;
+        // Opened again from the list of recent apps: the file was already taken in.
+        if (a == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
         List<Uri> u = new ArrayList<>();
         if (a.equals(Intent.ACTION_VIEW) && i.getData() != null) u.add(i.getData());
         if (a.equals(Intent.ACTION_SEND)) { Uri x = i.getParcelableExtra(Intent.EXTRA_STREAM); if (x != null) u.add(x); }

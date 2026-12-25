@@ -5,6 +5,7 @@ import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CancellationSignal;
@@ -17,14 +18,10 @@ import android.print.PrintManager;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
-import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -41,15 +38,14 @@ public class DocActivity extends Base {
     private static final int SAVE_TO = 20;
     private Doc doc;
     private TextView info;
-    private List<String> pages;
-    private BaseAdapter adapter;
+    private PagesView view;
+    private LinearLayout bar;
     private File ready;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         doc = doc();
         if (doc == null) return;
-        pages = doc.copy();
         LinearLayout c = Ui.col(this);
         LinearLayout h = header(doc.name);
         h.addView(Ui.iconButton(this, R.drawable.ic_more, getString(R.string.more), 0, this::menu));
@@ -57,48 +53,10 @@ public class DocActivity extends Base {
         info = Ui.text(this, "", 13, 400, Ui.GRAY);
         c.addView(info, Ui.lp(-1, -2, dp(22), 0, dp(20), dp(8)));
 
-        ListView l = new ListView(this);
-        l.setDivider(null);
-        l.setClipToPadding(false);
-        l.setPadding(dp(20), dp(4), dp(20), dp(16));
-        l.setSelector(android.R.color.transparent);
-        adapter = new BaseAdapter() {
-            @Override public int getCount() { return pages.size(); }
-            @Override public Object getItem(int i) { return pages.get(i); }
-            @Override public long getItemId(int i) { return i; }
-            @Override public View getView(int i, View v, ViewGroup p) {
-                FrameLayout f = v == null ? new FrameLayout(DocActivity.this) : (FrameLayout) v;
-                if (v == null) {
-                    ImageView im = new ImageView(DocActivity.this);
-                    im.setBackgroundColor(Ui.PAPER);
-                    im.setScaleType(ImageView.ScaleType.FIT_XY);
-                    f.addView(im);
-                    TextView n = Ui.text(DocActivity.this, "", 12, 600, Ui.ON);
-                    n.setPadding(dp(9), dp(4), dp(9), dp(4));
-                    n.setBackground(Ui.box(DocActivity.this, 0xB310201C, 9));
-                    FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
-                    q.setMargins(0, 0, dp(10), dp(10));
-                    f.addView(n, q);
-                    f.setPadding(0, 0, 0, dp(12));
-                }
-                File img = doc.image(pages.get(i));
-                int[] s = Img.size(img);
-                int w = p.getWidth() - p.getPaddingLeft() - p.getPaddingRight();
-                ImageView im = (ImageView) f.getChildAt(0);
-                im.setLayoutParams(new FrameLayout.LayoutParams(-1, Math.round(w * (float) s[1] / s[0])));
-                im.setContentDescription(getString(R.string.page_of, i + 1, pages.size()));
-                TextView n = (TextView) f.getChildAt(1);
-                n.setText((i + 1) + " / " + pages.size());
-                Ui.gone(n, pages.size() < 2);
-                Img.into(im, img, 1400);
-                return f;
-            }
-        };
-        l.setAdapter(adapter);
-        l.setOnItemClickListener((p, v, i, id) -> startActivity(new Intent(this, ZoomActivity.class).putExtra("doc", doc.id).putExtra("page", i)));
-        c.addView(l, new LinearLayout.LayoutParams(-1, 0, 1));
+        view = new PagesView(this);
+        c.addView(view, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        LinearLayout bar = Ui.row(this);
+        bar = Ui.row(this);
         bar.setPadding(dp(16), dp(12), dp(16), dp(14));
         bar.setBackgroundColor(Ui.CARD);
         LinearLayout.LayoutParams a = Ui.share(dp(76)), m = Ui.share(dp(76)), z = Ui.share(dp(76));
@@ -109,18 +67,36 @@ public class DocActivity extends Base {
         bar.addView(Ui.tile(this, R.drawable.ic_send, getString(R.string.b_send), Ui.SOFT, Ui.INK, true, v -> send()), z);
         c.addView(bar);
         root.addView(c, Ui.full());
+        flat(getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
 
         int act = getIntent().getIntExtra("do", 0);
         if (b == null && act == HomeActivity.SIZE) root.post(this::send);
         if (b == null && act == HomeActivity.TEXT) read(this::text);
     }
 
+    /** A phone held sideways has little height, so the bar at the bottom shows words only. */
+    private void flat(boolean on) {
+        Ui.gone(info, on);
+        bar.setPadding(dp(16), dp(on ? 6 : 12), dp(16), dp(on ? 6 : 14));
+        for (int i = 0; i < bar.getChildCount(); i++) {
+            LinearLayout t = (LinearLayout) bar.getChildAt(i);
+            Ui.gone(t.getChildAt(0), on);
+            ((LinearLayout.LayoutParams) t.getChildAt(1).getLayoutParams()).topMargin = on ? 0 : dp(7);
+            t.getLayoutParams().height = dp(on ? 48 : 76);
+        }
+        bar.requestLayout();
+    }
+
+    @Override public void onConfigurationChanged(Configuration n) {
+        super.onConfigurationChanged(n);
+        if (doc != null) flat(n.orientation == Configuration.ORIENTATION_LANDSCAPE);
+    }
+
     @Override protected void onResume() {
         super.onResume();
         if (doc == null || isFinishing() || stale()) return;
         if (Store.get(this, doc.id) == null) { finish(); return; }
-        pages = doc.copy();
-        adapter.notifyDataSetChanged();
+        view.show(doc, doc.copy());
         boolean done = doc.allRead();
         info.setText(done ? line() : line() + ", " + getString(R.string.reading));
         if (doc.brief == null) Reader.lead(doc, ok -> { if (alive()) { title(doc.name); info.setText(line() + (doc.allRead() ? "" : ", " + getString(R.string.reading))); } });
@@ -184,8 +160,9 @@ public class DocActivity extends Base {
             v.addView(t);
             new AlertDialog.Builder(this).setTitle(R.string.whole_text).setView(v).setNegativeButton(R.string.done, null)
                 .setPositiveButton(R.string.copy_all, (d, w) -> {
-                    getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(doc.name, s));
-                    say(R.string.copied);
+                    // Android refuses very long texts.
+                    try { getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(doc.name, s)); say(R.string.copied); }
+                    catch (RuntimeException e) { say(R.string.err_any); }
                 }).show();
         });
     }
@@ -292,23 +269,33 @@ public class DocActivity extends Base {
     }
 
     private void print() {
+        PrintManager printer = plain.getSystemService(PrintManager.class);
+        if (printer == null) { say(R.string.no_app); return; }
         busy(R.string.working);
         work(() -> Share.pdf(this, doc, 0), f -> {
             idle();
-            getSystemService(PrintManager.class).print(doc.name, new PrintDocumentAdapter() {
-                @Override public void onLayout(PrintAttributes a, PrintAttributes b, CancellationSignal s, LayoutResultCallback cb, Bundle x) {
-                    if (s.isCanceled()) { cb.onLayoutCancelled(); return; }
-                    cb.onLayoutFinished(new PrintDocumentInfo.Builder(f.getName()).setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(doc.copy().size()).build(), !b.equals(a));
-                }
-                @Override public void onWrite(PageRange[] p, ParcelFileDescriptor to, CancellationSignal s, WriteResultCallback cb) {
+            try { printer.print(doc.name, paper(f, doc.copy().size()), new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build()); }
+            catch (RuntimeException e) { fail(e); }
+        });
+    }
+
+    private static PrintDocumentAdapter paper(File f, int pages) {
+        return new PrintDocumentAdapter() {
+            @Override public void onLayout(PrintAttributes a, PrintAttributes b, CancellationSignal s, LayoutResultCallback cb, Bundle x) {
+                if (s.isCanceled()) { cb.onLayoutCancelled(); return; }
+                cb.onLayoutFinished(new PrintDocumentInfo.Builder(f.getName()).setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(pages).build(), !b.equals(a));
+            }
+            @Override public void onWrite(PageRange[] p, ParcelFileDescriptor to, CancellationSignal s, WriteResultCallback cb) {
+                App.POOL.execute(() -> {
                     try (InputStream in = new FileInputStream(f); OutputStream out = new FileOutputStream(to.getFileDescriptor())) {
                         Img.copy(in, out);
-                        cb.onWriteFinished(new PageRange[]{PageRange.ALL_PAGES});
-                    } catch (java.io.IOException e) {
+                    } catch (java.io.IOException | RuntimeException e) {
                         cb.onWriteFailed(null);
+                        return;
                     }
-                }
-            }, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
-        });
+                    cb.onWriteFinished(new PageRange[]{PageRange.ALL_PAGES});
+                });
+            }
+        };
     }
 }
