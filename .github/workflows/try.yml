@@ -29,8 +29,8 @@ jobs:
           disable-animations: true
           script: |
             mkdir -p out && echo "release ok" > out/speed.txt
-            ONLY="$(cat tools/only.txt 2>/dev/null)" bash tools/phone-test.sh
-            [ -s tools/only.txt ] || bash tools/monkey.sh
+            if [ "$(cat tools/only.txt 2>/dev/null)" != random ]; then ONLY="$(cat tools/only.txt 2>/dev/null)" bash tools/phone-test.sh; fi
+            if [ ! -s tools/only.txt ] || grep -qx random tools/only.txt; then bash tools/monkey.sh; fi
       - name: Keep screenshots (branch ci-try)
         if: always()
         run: |
