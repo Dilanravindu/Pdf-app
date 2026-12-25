@@ -1,0 +1,16 @@
+    // Injection Failed
+    // Injection Failed
+Events injected: 3500
+## Network stats: elapsed time=105595ms (0ms mobile, 0ms wifi, 105595ms not connected)
+    // Injection Failed
+    // activityResuming(com.asuralabs.pdf)
+Events injected: 3500
+## Network stats: elapsed time=89785ms (0ms mobile, 0ms wifi, 89785ms not connected)
+    // Injection Failed
+    // activityResuming(com.asuralabs.pdf)
+Events injected: 3500
+## Network stats: elapsed time=83985ms (0ms mobile, 0ms wifi, 83985ms not connected)
+    // Injection Failed
+    // Injection Failed
+Events injected: 3500
+## Network stats: elapsed time=84990ms (0ms mobile, 0ms wifi, 84990ms not connected)
