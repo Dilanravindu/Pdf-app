@@ -396,12 +396,12 @@ public class PhoneTest {
         click(a, R.string.more);
         SystemClock.sleep(700);
         java.util.List<android.view.accessibility.AccessibilityNodeInfo> l = new java.util.ArrayList<>();
-        for (android.view.accessibility.AccessibilityWindowInfo w : windows()) if (w.getRoot() != null) l.addAll(w.getRoot().findAccessibilityNodeInfosByText(a.getString(R.string.m_print)));
+        for (android.view.accessibility.AccessibilityWindowInfo w : windows()) { android.view.accessibility.AccessibilityNodeInfo o = w.getRoot(); if (o != null) l.addAll(o.findAccessibilityNodeInfosByText(a.getString(R.string.m_print))); }
         assertFalse("print in menu", l.isEmpty());
         android.view.accessibility.AccessibilityNodeInfo n = l.get(0);
         while (n != null && !n.isClickable()) n = n.getParent();
         assertTrue(n != null && n.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK));
-        waitFor("print screen", () -> { for (android.view.accessibility.AccessibilityWindowInfo w : windows()) if (w.getRoot() != null && String.valueOf(w.getRoot().getPackageName()).contains("printspooler")) return true; return false; });
+        waitFor("print screen", () -> { for (android.view.accessibility.AccessibilityWindowInfo w : windows()) { android.view.accessibility.AccessibilityNodeInfo o = w.getRoot(); if (o != null && String.valueOf(o.getPackageName()).contains("printspooler")) return true; } return false; });
         SystemClock.sleep(4000);
         shot("12d-print");
         ins.getUiAutomation().performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);
