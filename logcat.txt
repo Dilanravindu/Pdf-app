@@ -1,0 +1,84 @@
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AndroidRuntime( 3199): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 3199): Using default boot image
+I/AndroidRuntime( 3199): Leaving lock profiling enabled
+D/AndroidRuntime( 3199): Calling main entry com.android.commands.am.Am
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+I/Paperklar( 3265): opened 1 pages in 2339 ms
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+I/Paperklar( 3265): page with 18 rows in 15452 ms
+I/Paperklar( 3265): read first pages in 15454 ms
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+I/Paperklar( 3265): size 2300: 9699 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 3265): size 2300: 13312 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 3265): size 1900: 9174 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 3265): size 1600: 4953 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 3265): size 1300: 3847 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 3265): translated: Pattern Energie GmbH, Sample Street 1, 80331 Munich||Lord||Alex pattern||Sample route 12 80995 Munich||Customer number: 4711 0815||Munich, 24.12.2026||Payment reminder||Dear Mr. Pattern,||Unfortunately, we could not find any payment on our bill from 12.11.2026.||Open amount 79,20 € extra fee 5,00 €||Please transfer the amount of 84,20 EUR at the latest by 09.01.2027 on our account DE89 3704 0044 0532 0130 00.||If you have any questions, please contact us at 0800 1234567.||Yours sincerely||Pattern Energy GmbH
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+I/Paperklar( 3265): page with 16 rows in 4656 ms
+I/Paperklar( 3265): sizes 847326 -> 847326
+I/Paperklar( 3265): opened 6 pages in 499 ms
+I/Paperklar( 3265): page with 18 rows in 4299 ms
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticalAppsList( 2493): addAppsWithSections: adding sectionName: P with appInfoTitle: Paperklar
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+D/AlphabeticIndexCompat( 2493): computeSectionName: cs: Paperklar sectionName: P
+I/AndroidRuntime( 3199): VM exiting with result code 0.
