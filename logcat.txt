@@ -1,0 +1,16 @@
+D/AndroidRuntime( 5433): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+D/AndroidRuntime( 5433): Calling main entry com.android.commands.am.Am
+I/Paperklar( 5448): opened 1 pages in 892 ms
+I/Paperklar( 5448): page with 18 rows in 8468 ms
+I/Paperklar( 5448): read first pages in 8470 ms
+I/Paperklar( 5448): size 2300: 7391 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 5448): size 2300: 7352 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 5448): size 1900: 7286 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 5448): size 1600: 6724 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 5448): size 1300: 6522 ms, 84.20 2027-01-09 DE89370400440532013000 Muster Energie GmbH
+I/Paperklar( 5448): translated: Pattern Energie GmbH, Sample Street 1, 80331 Munich||Lord||Alex pattern||Sample route 12 80995 Munich||Customer number: 4711 0815||Munich, 24.12.2026||nullzahlungserinnerung||Dear Mr. Pattern,||Unfortunately, we could not find any payment on our bill from 12.11.2026.||Open amount 79,20 € extra fee 5,00 €||Please transfer the amount of 84,20 EUR at the latest by 09.01.2027 on our account DE89 3704 0044 0532 0130 00.||If you have any questions, please contact us at 0800 1234567.||Yours sincerely||Pattern Energy GmbH
+I/Paperklar( 5448): page with 16 rows in 6634 ms
+I/Paperklar( 5448): sizes 828126 -> 828126
+I/Paperklar( 5448): opened 6 pages in 514 ms
+I/Paperklar( 5448): page with 18 rows in 7690 ms
+D/AndroidRuntime( 5433): Shutting down VM

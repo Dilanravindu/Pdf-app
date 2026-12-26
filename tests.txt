@@ -1,0 +1,8 @@
+
+com.asuralabs.pdf.PhoneTest:....................
+
+Time: 235.882
+
+OK (20 tests)
+
+
