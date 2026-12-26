@@ -458,7 +458,7 @@ public class PhoneTest {
     }
 
     @Test public void m_z_memoryBack() throws Exception {
-        Activity a = open(DocActivity.class, doc());
+        Activity a = open(DocActivity.class, Store.all(c).get(0));
         waitFor("page in memory", () -> Img.kept() > 0);
         ins.runOnMainSync(() -> App.me.onTrimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN));
         assertEquals(0, Img.kept());

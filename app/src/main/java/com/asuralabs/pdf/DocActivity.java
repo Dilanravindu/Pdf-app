@@ -192,7 +192,7 @@ public class DocActivity extends Base {
             chip[i] = Ui.text(this, i == 0 ? getString(R.string.size_full) : getString(R.string.size_mb, (int) sizes[i]), 13, 600, Ui.INK);
             chip[i].setGravity(Gravity.CENTER);
             chip[i].setAccessibilityDelegate(Ui.asButton());
-            LinearLayout.LayoutParams p = Ui.share(dp(50));
+            LinearLayout.LayoutParams p = Ui.share(Ui.grow(this, 50));
             if (i > 0) p.leftMargin = dp(7);
             chips.addView(chip[i], p);
             chip[i].setOnClickListener(v -> {
