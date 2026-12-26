@@ -1,0 +1,16 @@
+    // Injection Failed
+    // Injection Failed
+Events injected: 3500
+## Network stats: elapsed time=98895ms (0ms mobile, 0ms wifi, 98895ms not connected)
+    // Injection Failed
+    // Injection Failed
+Events injected: 3500
+## Network stats: elapsed time=88447ms (0ms mobile, 0ms wifi, 88447ms not connected)
+    // Injection Failed
+    // Injection Failed
+Events injected: 3500
+## Network stats: elapsed time=87785ms (0ms mobile, 0ms wifi, 87785ms not connected)
+    // Injection Failed
+    // Injection Failed
+Events injected: 3500
+## Network stats: elapsed time=71222ms (0ms mobile, 0ms wifi, 71222ms not connected)

@@ -1,0 +1,6 @@
+     36 DocActivity
+     86 HomeActivity
+      4 LetterActivity
+     17 ReplyActivity
+      3 SettingsActivity
+      8 SignActivity
