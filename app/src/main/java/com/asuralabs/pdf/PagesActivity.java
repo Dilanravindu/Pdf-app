@@ -54,7 +54,7 @@ public class PagesActivity extends Base {
         Object[][] t = {{R.drawable.ic_left, R.string.p_left}, {R.drawable.ic_right, R.string.p_right}, {R.drawable.ic_rotate, R.string.p_rotate}, {R.drawable.ic_split, R.string.p_split}, {R.drawable.ic_trash, R.string.delete}};
         for (int i = 0; i < t.length; i++) {
             int k = i;
-            bar.addView(Ui.tile(this, (Integer) t[i][0], getString((Integer) t[i][1]), Ui.CARD, Ui.INK, true, v -> act(k)), Ui.share(dp(92)));
+            bar.addView(Ui.tile(this, (Integer) t[i][0], getString((Integer) t[i][1]), Ui.CARD, Ui.INK, true, v -> act(k)), Ui.share(Ui.grow(this, 92)));
         }
         c.addView(bar);
         root.addView(c, Ui.full());

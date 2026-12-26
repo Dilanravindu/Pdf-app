@@ -55,6 +55,12 @@ public class App extends Application implements Application.ActivityLifecycleCal
         POOL.execute(() -> Img.clearDir(new java.io.File(getCacheDir(), "share")));
     }
 
+    /** Nobody looks at the pages any more: give their memory back, so Android keeps the app alive longer. */
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_UI_HIDDEN) Img.trim();
+    }
+
     void channel() {
         NotificationChannel ch = new NotificationChannel("deadlines", localized(this).getString(R.string.notif_channel), NotificationManager.IMPORTANCE_HIGH);
         getSystemService(NotificationManager.class).createNotificationChannel(ch);

@@ -90,6 +90,7 @@
   <string name="hide_title">Hide private info</string>
   <string name="hide_found">Found on this page</string>
   <string name="hide_help">Drag over anything else you want to hide. Tap a box to show it again.</string>
+  <string name="hide_unread">Some pages could not be read. Look at every page and drag over what you want to hide.</string>
   <string name="hide_none">Nothing found by itself. Drag over what you want to hide.</string>
   <string name="hide_make">Make safe copy</string>
   <string name="hide_note">Hidden parts are removed, not just covered. Check every page before you send it.</string>
@@ -128,6 +129,7 @@
   <string name="reminding">Reminder is on: %1$s</string>
   <string name="remind_off">Turn reminder off</string>
   <string name="remind_past">That day is already over</string>
+  <string name="remind_late">The last day is today and reminders come at 9 in the morning, so there is none left</string>
   <string name="notif_needed">Allow notifications so the reminder can reach you</string>
   <string name="notif_title">%1$s: last day %2$s</string>
   <string name="notif_channel">Deadlines</string>

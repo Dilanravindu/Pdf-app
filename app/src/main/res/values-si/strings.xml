@@ -90,6 +90,7 @@
   <string name="hide_title">විස්තර හංගන්න</string>
   <string name="hide_found">මේ පිටුවේ හම්බුණ ඒවා</string>
   <string name="hide_help">තව හංගන්න ඕන තැන් උඩින් අඳින්න. ආපහු පෙන්නන්න කොටුව tap කරන්න.</string>
+  <string name="hide_unread">සමහර පිටු කියවන්න බැරි වුණා. හැම පිටුවක්ම බලලා, හංගන්න ඕන තැන් උඩින් අඳින්න.</string>
   <string name="hide_none">තනියම මුකුත් හම්බුණේ නෑ. හංගන්න ඕන තැන උඩින් අඳින්න.</string>
   <string name="hide_make">හංගපු copy එක හදන්න</string>
   <string name="hide_note">හංගපු කොටස් අයින්ම වෙනවා. යවන්න කලින් හැම පිටුවම බලන්න.</string>
@@ -128,6 +129,7 @@
   <string name="reminding">මතක් කරනවා: %1$s</string>
   <string name="remind_off">මතක් කරන එක නවත්තන්න</string>
   <string name="remind_past">ඒ දවස ඉවරයි</string>
+  <string name="remind_late">අන්තිම දවස අද. මතක් කරන්නේ උදේ 9ට නිසා තව එකක් එන්නේ නෑ</string>
   <string name="notif_needed">මතක් කරන්න නම් notifications වලට ඉඩ දෙන්න</string>
   <string name="notif_title">%1$s: අන්තිම දවස %2$s</string>
   <string name="notif_channel">අන්තිම දවස්</string>

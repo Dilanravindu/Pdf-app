@@ -92,6 +92,7 @@ next_page|Next page|ඊළඟ පිටුව
 hide_title|Hide private info|විස්තර හංගන්න
 hide_found|Found on this page|මේ පිටුවේ හම්බුණ ඒවා
 hide_help|Drag over anything else you want to hide. Tap a box to show it again.|තව හංගන්න ඕන තැන් උඩින් අඳින්න. ආපහු පෙන්නන්න කොටුව tap කරන්න.
+hide_unread|Some pages could not be read. Look at every page and drag over what you want to hide.|සමහර පිටු කියවන්න බැරි වුණා. හැම පිටුවක්ම බලලා, හංගන්න ඕන තැන් උඩින් අඳින්න.
 hide_none|Nothing found by itself. Drag over what you want to hide.|තනියම මුකුත් හම්බුණේ නෑ. හංගන්න ඕන තැන උඩින් අඳින්න.
 hide_make|Make safe copy|හංගපු copy එක හදන්න
 hide_note|Hidden parts are removed, not just covered. Check every page before you send it.|හංගපු කොටස් අයින්ම වෙනවා. යවන්න කලින් හැම පිටුවම බලන්න.
@@ -130,6 +131,7 @@ remind_7|1 week before|සතියකට කලින්
 reminding|Reminder is on: %1$s|මතක් කරනවා: %1$s
 remind_off|Turn reminder off|මතක් කරන එක නවත්තන්න
 remind_past|That day is already over|ඒ දවස ඉවරයි
+remind_late|The last day is today and reminders come at 9 in the morning, so there is none left|අන්තිම දවස අද. මතක් කරන්නේ උදේ 9ට නිසා තව එකක් එන්නේ නෑ
 notif_needed|Allow notifications so the reminder can reach you|මතක් කරන්න නම් notifications වලට ඉඩ දෙන්න
 notif_title|%1$s: last day %2$s|%1$s: අන්තිම දවස %2$s
 notif_channel|Deadlines|අන්තිම දවස්

@@ -167,7 +167,7 @@ final class Doc {
             d.auto = o.optBoolean("auto");
             d.brief = o.has("brief") ? o.getString("brief") : null;
             JSONArray a = o.getJSONArray("pages");
-            for (int i = 0; i < a.length(); i++) if (d.image(a.getString(i)).exists()) d.pages.add(a.getString(i));
+            for (int i = 0; i < a.length(); i++) if (a.getString(i).matches("[A-Za-z0-9-]{1,40}") && d.image(a.getString(i)).exists()) d.pages.add(a.getString(i));
             return d.pages.isEmpty() ? null : d;
         } catch (IOException | JSONException e) {
             return null;

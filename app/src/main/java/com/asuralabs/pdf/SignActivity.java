@@ -92,7 +92,7 @@ public class SignActivity extends Base {
         done.setAlpha(any ? 1 : 0.4f);
     }
 
-    private void page(int i) {
+    void page(int i) {
         if (i < 0 || i >= pages.size()) return;
         at = i;
         title(pages.size() == 1 ? getString(R.string.t_sign) : getString(R.string.sign_title, i + 1, pages.size()));
@@ -139,15 +139,16 @@ public class SignActivity extends Base {
             v.setOnLongClickListener(k -> { ask(R.string.remove_sign_q, 0, R.string.delete, () -> { x.delete(); fill(); }); return true; });
             signs.addView(v, Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
         }
-        signs.addView(small(R.drawable.ic_plus, R.string.draw_new, Ui.INK, Ui.CARD, v -> draw()), Ui.lp(dp(108), dp(86), 0, 0, dp(9), 0));
-        signs.addView(small(R.drawable.ic_date, R.string.add_date, Ui.GROUND, Ui.INK, v -> put(words(Dates.stamp()), 0.16f)), Ui.lp(dp(84), dp(86), 0, 0, dp(9), 0));
-        signs.addView(small(R.drawable.ic_text, R.string.add_words, Ui.GROUND, Ui.INK, v -> askWords()), Ui.lp(dp(84), dp(86), 0, 0, 0, 0));
+        signs.addView(small(R.drawable.ic_plus, R.string.draw_new, Ui.INK, Ui.CARD, v -> draw()), Ui.lp(dp(108), -2, 0, 0, dp(9), 0));
+        signs.addView(small(R.drawable.ic_date, R.string.add_date, Ui.GROUND, Ui.INK, v -> put(words(Dates.stamp()), 0.16f)), Ui.lp(dp(84), -2, 0, 0, dp(9), 0));
+        signs.addView(small(R.drawable.ic_text, R.string.add_words, Ui.GROUND, Ui.INK, v -> askWords()), Ui.lp(dp(84), -2, 0, 0, 0, 0));
         signs.setTag(f.length);
     }
 
     private View small(int icon, int label, int bg, int fg, View.OnClickListener l) {
         LinearLayout t = Ui.tile(this, icon, getString(label), bg, fg, true, l);
         t.setPadding(dp(4), dp(6), dp(4), dp(6));
+        t.setMinimumHeight(dp(86));
         return t;
     }
 
@@ -157,7 +158,7 @@ public class SignActivity extends Base {
         Paint p = new Paint();
         p.setColorFilter(new PorterDuffColorFilter(ink, PorterDuff.Mode.SRC_IN));
         new Canvas(c).drawBitmap(b, 0, 0, p);
-        view.add(new PlaceView.Stamp(c, 0.62f, 0.72f - 0.06f * (stamps.get(at).size() % 6), w));
+        view.add(new PlaceView.Stamp(c, 0.62f, 0.72f - 0.06f * (stamps.get(at).size() % 6), w), stamps.get(at));
     }
 
     private Bitmap words(String s) {

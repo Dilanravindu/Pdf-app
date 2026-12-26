@@ -31,6 +31,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -150,7 +151,7 @@ public class LetterActivity extends Base {
         TextView v = Ui.text(this, value, 23, 700, dark ? Ui.YELLOW : Ui.INK);
         v.setMaxLines(1);
         v.setAutoSizeTextTypeUniformWithConfiguration(14, 23, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        l.addView(v, Ui.lp(-1, dp(36), 0, dp(2), 0, 0));
+        l.addView(v, Ui.lp(-1, Ui.grow(this, 36), 0, dp(2), 0, 0));
         if (!note.isEmpty()) l.addView(Ui.text(this, note, 14, 400, dark ? Ui.ON : Ui.GRAY), Ui.wide(this, 2));
         return l;
     }
@@ -160,7 +161,10 @@ public class LetterActivity extends Base {
         new DatePickerDialog(this, (v, y, m, day) -> {
             doc.ownDate = LocalDate.of(y, m + 1, day).toString();
             Reminders.Item i = Reminders.of(this, doc.id);
-            if (i != null) { i.day = LocalDate.parse(doc.ownDate); Reminders.put(this, i); }
+            if (i != null) {
+                i.day = LocalDate.parse(doc.ownDate);
+                if (Reminders.possible(i.day, LocalDateTime.now())) Reminders.put(this, i); else Reminders.remove(this, doc.id);
+            }
             work(() -> { Store.save(this, doc); return true; }, x -> load());
         }, d.getYear(), d.getMonthValue() - 1, d.getDayOfMonth()).show();
     }
@@ -176,6 +180,7 @@ public class LetterActivity extends Base {
 
     private void remind() {
         if (letter.deadline.isBefore(LocalDate.now())) { say(R.string.remind_past); return; }
+        if (!Reminders.possible(letter.deadline, LocalDateTime.now())) { say(R.string.remind_late); return; }
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 5);
         int[] days = {1, 3, 7};

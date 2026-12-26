@@ -4,6 +4,9 @@ mkdir -p out
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb logcat -c
+# Another phone: SIZE=720x1280 DENSITY=320 FONT=1.5
+[ -n "$SIZE" ] && adb shell wm size $SIZE && adb shell wm density $DENSITY && sleep 5
+[ -n "$FONT" ] && adb shell settings put system font_scale $FONT && sleep 3
 # The emulator's own home screen sometimes hangs and covers the screenshots.
 adb shell settings put global hide_error_dialogs 1
 # One that came up earlier stays until its app is gone.

@@ -76,6 +76,10 @@ final class Img {
         return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
     }
 
+    static void trim() { THUMBS.evictAll(); }
+
+    static int kept() { return THUMBS.size(); }
+
     static void forget(File f) {
         SIZES.remove(f.getPath());
         for (String k : THUMBS.snapshot().keySet()) if (k.startsWith(f.getPath())) THUMBS.remove(k);

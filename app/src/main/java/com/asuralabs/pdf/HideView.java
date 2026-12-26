@@ -57,6 +57,7 @@ final class HideView extends PageView {
 
     @SuppressLint("ClickableViewAccessibility")
     @Override public boolean onTouchEvent(MotionEvent e) {
+        if (page == null) return true;
         float x = Math.max(0, Math.min(1, fx(e.getX()))), y = Math.max(0, Math.min(1, fy(e.getY())));
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN: sx = x; sy = y; drag = null; return true;

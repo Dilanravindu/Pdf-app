@@ -22,8 +22,13 @@ final class Share {
 
     private Share() {}
 
+    private static final java.util.concurrent.atomic.AtomicInteger COUNT = new java.util.concurrent.atomic.AtomicInteger();
+
+    /** A new place for every file. Two sizes may be made at once, and another app may still be reading the last one. */
     static File out(Context c, String name, String ext) {
-        File dir = new File(c.getCacheDir(), "share");
+        File all = new File(c.getCacheDir(), "share"), dir = new File(all, android.os.Process.myPid() + "-" + COUNT.incrementAndGet());
+        File[] old = all.listFiles();
+        if (old != null) for (File x : old) if (System.currentTimeMillis() - x.lastModified() > 3_600_000L) Img.clearDir(x);
         dir.mkdirs();
         String n = name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", " ").replaceAll("\\s+", " ").trim();
         if (n.toLowerCase(java.util.Locale.ROOT).endsWith(ext)) n = n.substring(0, n.length() - ext.length());

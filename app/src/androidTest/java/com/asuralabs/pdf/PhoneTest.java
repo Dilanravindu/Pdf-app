@@ -416,6 +416,54 @@ public class PhoneTest {
         return ins.getUiAutomation().getWindows();
     }
 
+    /** Two sizes chosen quickly after each other must not write into the same file. */
+    @Test public void g_z_twoSizesAtOnce() throws Exception {
+        Doc d = doc();
+        java.util.concurrent.Future<File> a = App.POOL.submit(() -> Share.pdf(c, d, 0)), b = App.POOL.submit(() -> Share.pdf(c, d, 1_000_000));
+        assertNotEquals(a.get().getPath(), b.get().getPath());
+        for (File f : new File[]{a.get(), b.get()}) {
+            assertEquals("Mahnung Muster.pdf", f.getName());
+            Share.uri(c, f);
+            try (android.os.ParcelFileDescriptor p = android.os.ParcelFileDescriptor.open(f, android.os.ParcelFileDescriptor.MODE_READ_ONLY); android.graphics.pdf.PdfRenderer r = new android.graphics.pdf.PdfRenderer(p)) { assertEquals(1, r.getPageCount()); }
+        }
+    }
+
+    /** A date put on the page before its picture has arrived stays on the page. */
+    @Test public void e_y_signBeforeLoaded() throws Exception {
+        Activity a = open(SignActivity.class, doc());
+        PlaceView v = (PlaceView) find(a.getWindow().getDecorView(), x -> x instanceof PlaceView);
+        ins.runOnMainSync(() -> {
+            v.show(null, new java.util.ArrayList<>());
+            find(a.getWindow().getDecorView(), x -> a.getString(R.string.add_date).contentEquals(String.valueOf(x.getContentDescription())) && x.isClickable()).performClick();
+            ((SignActivity) a).page(0);
+        });
+        waitFor("date on the page", () -> v.page != null && v.stamps.size() == 1);
+        end(a);
+    }
+
+    @Test public void d_y_reminderDetails() {
+        LocalDate d = LocalDate.of(2027, 1, 5);
+        assertTrue(Reminders.possible(d, d.atTime(8, 0)));
+        assertFalse(Reminders.possible(d, d.atTime(10, 0)));
+        Reminders.Item i = new Reminders.Item();
+        i.doc = "x"; i.title = "Muster Energie"; i.amount = "84.20"; i.day = d; i.before = 3;
+        android.app.Notification open = Reminders.note(c, i);
+        assertTrue(open.extras.getString("android.title").contains("Muster"));
+        App.prefs(c).edit().putBoolean("lock", true).commit();
+        android.app.Notification shut = Reminders.note(c, i);
+        App.prefs(c).edit().putBoolean("lock", false).commit();
+        assertFalse(shut.extras.getString("android.title").contains("Muster"));
+        assertFalse(shut.extras.getString("android.text").contains("84"));
+    }
+
+    @Test public void m_z_memoryBack() throws Exception {
+        Activity a = open(DocActivity.class, doc());
+        waitFor("page in memory", () -> Img.kept() > 0);
+        ins.runOnMainSync(() -> App.me.onTrimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN));
+        assertEquals(0, Img.kept());
+        end(a);
+    }
+
     @Test public void h_replyAndQr() throws Exception {
         Activity a = open(ReplyActivity.class, null);
         shot("15-replies");

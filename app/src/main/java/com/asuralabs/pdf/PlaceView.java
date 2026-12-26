@@ -21,7 +21,7 @@ final class PlaceView extends PageView {
         Stamp(Bitmap pic, float x, float y, float w) { this.pic = pic; this.x = x; this.y = y; this.w = w; }
     }
 
-    private List<Stamp> stamps = new ArrayList<>();
+    List<Stamp> stamps = new ArrayList<>();
     private Stamp active;
     private int mode;
     private float dx, dy;
@@ -35,7 +35,13 @@ final class PlaceView extends PageView {
         setPage(page);
     }
 
-    void add(Stamp s) { stamps.add(s); active = s; invalidate(); changed.run(); }
+    /** The page these belong to may still be loading, so the list comes with the stamp. */
+    void add(Stamp s, List<Stamp> to) {
+        to.add(s);
+        if (to == stamps) active = s;
+        invalidate();
+        changed.run();
+    }
 
     private RectF box(Stamp s) {
         float w = s.w * on.width(), h = w * s.pic.getHeight() / s.pic.getWidth();
@@ -79,6 +85,7 @@ final class PlaceView extends PageView {
 
     @SuppressLint("ClickableViewAccessibility")
     @Override public boolean onTouchEvent(MotionEvent e) {
+        if (page == null) return true;
         float x = e.getX(), y = e.getY();
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:

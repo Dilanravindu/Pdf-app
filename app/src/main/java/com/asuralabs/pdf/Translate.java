@@ -56,7 +56,8 @@ final class Translate {
                 if (sb.length() > 0) sb.append("\n\n");
                 sb.append(Tasks.await(t.translate(plain(p)), 60, TimeUnit.SECONDS));
             }
-            Img.writeText(cache, sb.toString());
+            // Kept only when no page is missing.
+            if (d.allRead()) Img.writeText(cache, sb.toString());
             return sb.toString();
         } finally {
             t.close();

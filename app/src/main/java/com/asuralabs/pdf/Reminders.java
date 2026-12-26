@@ -87,6 +87,9 @@ public class Reminders extends BroadcastReceiver {
         return t.toLocalDate().isBefore(day) ? t : null;
     }
 
+    /** The last one comes at nine on the day itself. */
+    static boolean possible(LocalDate day, LocalDateTime now) { return day.atTime(9, 0).isAfter(now); }
+
     private static void plan(Context c, Item i) {
         AlarmManager m = c.getSystemService(AlarmManager.class);
         LocalDateTime now = LocalDateTime.now();
@@ -109,14 +112,19 @@ public class Reminders extends BroadcastReceiver {
         }
         Item i = of(c, in.getStringExtra("doc"));
         if (i == null) return;
-        Context t = App.localized(c);
-        Intent open = new Intent(c, LetterActivity.class).putExtra("doc", i.doc).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        String title = t.getString(R.string.notif_title, i.title, Dates.show(t, i.day));
-        Notification n = new Notification.Builder(c, "deadlines").setSmallIcon(R.drawable.ic_bell).setColor(Ui.GREEN).setContentTitle(title)
-            .setContentText(i.amount.isEmpty() ? Dates.left(t, i.day) : Dates.left(t, i.day) + ", " + i.amount).setAutoCancel(true)
-            .setContentIntent(PendingIntent.getActivity(c, i.doc.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)).build();
-        c.getSystemService(NotificationManager.class).notify(i.doc.hashCode(), n);
+        c.getSystemService(NotificationManager.class).notify(i.doc.hashCode(), note(c, i));
         DeadlineWidget.refresh(c);
+    }
+
+    /** With the app lock on, the lock screen must not tell who wrote or how much it is. */
+    static Notification note(Context c, Item i) {
+        Context t = App.localized(c);
+        boolean hidden = App.prefs(c).getBoolean("lock", false);
+        Intent open = new Intent(c, LetterActivity.class).putExtra("doc", i.doc).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        String title = t.getString(R.string.notif_title, hidden ? t.getString(R.string.app_name) : i.title, Dates.show(t, i.day));
+        return new Notification.Builder(c, "deadlines").setSmallIcon(R.drawable.ic_bell).setColor(Ui.GREEN).setContentTitle(title)
+            .setContentText(hidden || i.amount.isEmpty() ? Dates.left(t, i.day) : Dates.left(t, i.day) + ", " + i.amount).setAutoCancel(true)
+            .setContentIntent(PendingIntent.getActivity(c, i.doc.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)).build();
     }
 
     private static void replan(Context c, Item i) {

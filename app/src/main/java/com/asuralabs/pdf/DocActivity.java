@@ -59,7 +59,7 @@ public class DocActivity extends Base {
         bar = Ui.row(this);
         bar.setPadding(dp(16), dp(12), dp(16), dp(14));
         bar.setBackgroundColor(Ui.CARD);
-        LinearLayout.LayoutParams a = Ui.share(dp(76)), m = Ui.share(dp(76)), z = Ui.share(dp(76));
+        LinearLayout.LayoutParams a = Ui.share(0), m = Ui.share(0), z = Ui.share(0);
         a.weight = 1.3f;
         m.leftMargin = z.leftMargin = dp(10);
         bar.addView(Ui.tile(this, R.drawable.ic_letter, getString(R.string.b_understand), Ui.GREEN, Ui.ON, true, v -> open(LetterActivity.class, doc)), a);
@@ -82,7 +82,7 @@ public class DocActivity extends Base {
             LinearLayout t = (LinearLayout) bar.getChildAt(i);
             Ui.gone(t.getChildAt(0), on);
             ((LinearLayout.LayoutParams) t.getChildAt(1).getLayoutParams()).topMargin = on ? 0 : dp(7);
-            t.getLayoutParams().height = dp(on ? 48 : 76);
+            t.getLayoutParams().height = Ui.grow(this, on ? 48 : 76);
         }
         bar.requestLayout();
     }
@@ -262,10 +262,12 @@ public class DocActivity extends Base {
         if (u.isEmpty()) return;
         busy(R.string.opening);
         work(() -> {
-            for (Uri x : u) Store.addPhoto(this, doc, x);
-            Store.changed(this, doc);
+            int had = doc.copy().size();
+            // One bad photo must not lose the others.
+            try { for (Uri x : u) Store.addPhoto(this, doc, x); }
+            finally { if (doc.copy().size() > had) Store.changed(this, doc); }
             return true;
-        }, x -> { idle(); onResume(); });
+        }, x -> { idle(); onResume(); }, e -> { fail(e); onResume(); });
     }
 
     private void print() {

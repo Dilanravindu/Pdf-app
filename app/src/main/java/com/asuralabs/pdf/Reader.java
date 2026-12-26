@@ -114,9 +114,12 @@ final class Reader {
 
     static void page(Doc d, String p) throws Exception {
         long t = SystemClock.elapsedRealtime();
+        long made = d.image(p).lastModified();
         Bitmap b = Img.load(d.image(p), Store.MAX_SIDE);
         try {
             List<Row> rows = recognise(b);
+            // The page was turned meanwhile: these places would be wrong, also for the black boxes.
+            if (d.image(p).lastModified() != made) throw new java.io.IOException("page changed");
             d.saveRows(p, rows);
             android.util.Log.i("Paperklar", "page with " + rows.size() + " rows in " + (SystemClock.elapsedRealtime() - t) + " ms");
         } finally {

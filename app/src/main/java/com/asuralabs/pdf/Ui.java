@@ -44,6 +44,9 @@ final class Ui {
 
     static int dp(Context c, float v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
 
+    /** A height that grows with the letters when the person has set large text on the phone. */
+    static int grow(Context c, float v) { return dp(c, v * Math.max(1, Math.min(2, c.getResources().getConfiguration().fontScale))); }
+
     static Typeface face(Context c, int weight) {
         int i = weight / 100;
         if (FACES[i] == null) {
