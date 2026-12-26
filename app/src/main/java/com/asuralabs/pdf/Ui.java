@@ -69,6 +69,18 @@ final class Ui {
         return v;
     }
 
+    /** Makes the letters a little smaller when one word is wider than the space, instead of breaking the word. */
+    static TextView fit(TextView t) {
+        t.addOnLayoutChangeListener((v, l, u, r, b, ol, ou, or, ob) -> {
+            float room = r - l - t.getPaddingLeft() - t.getPaddingRight(), widest = 0;
+            for (String word : t.getText().toString().split("\\s+")) widest = Math.max(widest, t.getPaint().measureText(word));
+            if (room <= 0 || widest <= room) return;
+            float size = t.getTextSize() * room / widest * 0.98f;
+            t.post(() -> t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size));
+        });
+        return t;
+    }
+
     static TextView line(TextView v) {
         v.setSingleLine(true);
         v.setEllipsize(TextUtils.TruncateAt.END);
@@ -162,6 +174,7 @@ final class Ui {
         t.setMaxLines(2);
         t.setEllipsize(TextUtils.TruncateAt.END);
         if (centered) t.setGravity(Gravity.CENTER);
+        fit(t);
         b.addView(t, lp(-1, -2, 0, dp(c, 7), 0, 0));
         b.setClickable(true);
         b.setContentDescription(label);

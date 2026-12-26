@@ -124,6 +124,7 @@ public class HomeActivity extends Base {
             TextView l = Ui.text(this, getString(tools[i][1]), 12.5f, 600, Ui.INK);
             l.setGravity(Gravity.CENTER);
             l.setMaxLines(2);
+            Ui.fit(l);
             t.addView(l, Ui.wide(this, 7));
             t.setContentDescription(getString(tools[i][1]));
             t.setAccessibilityDelegate(Ui.asButton());
